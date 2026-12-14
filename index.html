@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#193e43">
+  <meta name="description" content="Découvrez l’histoire, l’art et le patrimoine du Maroc avant votre visite pour la Coupe du monde de football 2030.">
+  <title>Maroc, terre de rencontres — Histoire, art & patrimoine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #84795e;
+      --green-dark: #20201c;
+      --red: #a98955;
+      --gold: #c6a76c;
+      --cream: #121310;
+      --ink: #eee9dd;
+      --muted: #b2ad9e;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --display: "Cormorant Garamond", Georgia, serif;
+      --sans: "Manrope", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--cream); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+
+    .topbar { min-height: 68px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 8px 18px; color: #fff7fa; background: var(--green-dark); font-size: 10px; font-weight: 700; letter-spacing: .04em; line-height: 1.15; text-align: center; }
+    .topbar strong { color: var(--gold); font: 400 20px var(--display); letter-spacing: .08em; white-space: nowrap; }
+    .topbar span { color: #fff7fa; }
+    .topbar .developer-credit { color: #f0bfd0; white-space: nowrap; }
+    header { position: absolute; z-index: 3; top: 68px; left: 0; width: 100%; color: white; }
+    .nav { min-height: 82px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,.25); }
+    .brand { display: flex; gap: 12px; align-items: center; font-family: var(--serif); font-size: 18px; font-weight: 800; line-height: 1.05; }
+    .brand small { display: block; margin-top: 5px; font-family: var(--sans); font-size: 9px; letter-spacing: .19em; text-transform: uppercase; opacity: .76; }
+    .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); font-size: 19px; }
+    .nav-links { display: flex; align-items: center; gap: 32px; font-size: 12px; }
+    .nav-links a:not(.nav-cta) { opacity: .9; transition: color .2s; }
+    .nav-links a:not(.nav-cta):hover { color: var(--gold); }
+    .nav-cta { padding: 12px 17px; border: 2px solid rgba(255,255,255,.8); border-radius: 999px; transition: background .2s, color .2s; }
+    .nav-cta:hover { color: var(--green-dark); background: white; }
+    .menu-toggle { display: none; border: 0; color: white; background: transparent; font-size: 25px; cursor: pointer; }
+
+    .hero { min-height: 680px; display: flex; align-items: center; position: relative; overflow: hidden; color: #fff; background: #347f7a; }
+    .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,16,13,.94) 0%, rgba(15,16,13,.76) 42%, rgba(15,16,13,.15) 100%), url("food-photos/museum-gallery.jpg") center 52% / cover; transform: scale(1.01); }
+    .hero-content { position: relative; z-index: 1; padding-top: 80px; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--gold); font: 400 15px var(--display); letter-spacing: .08em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 33px; height: 1px; background: var(--gold); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 700px; margin: 24px 0 20px; font: 400 clamp(58px, 8vw, 96px)/.98 var(--display); letter-spacing: .015em; text-shadow: 3px 3px 0 rgba(25,62,67,.5); }
+    h1 em { color: #f0bfd0; font-weight: 500; }
+    .hero-copy { max-width: 510px; margin-bottom: 31px; color: rgba(255,255,255,.84); font-size: 15px; line-height: 1.8; }
+    .buttons { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 21px; border: 2px solid var(--green-dark); border-radius: 999px; font-size: 12px; font-weight: 800; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: var(--green-dark); background: #f0c5d2; }
+    .button-outline { border: 2px solid rgba(255,255,255,.8); color: white; }
+    .hero-note { position: absolute; right: max(24px, calc((100% - 1160px)/2)); bottom: 34px; display: flex; align-items: center; gap: 10px; padding: 7px 13px; border: 2px solid white; border-radius: 999px; color: white; background: var(--red); font-size: 11px; font-weight: 700; transform: rotate(-2deg); }
+
+    .intro { padding: 94px 0 90px; }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 90px; align-items: center; }
+    .intro h2, .section-heading h2 { margin: 17px 0; font: 400 clamp(38px, 5vw, 58px)/1 var(--display); letter-spacing: .015em; }
+    .intro-copy { color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .text-link { display: inline-flex; gap: 12px; align-items: center; margin-top: 10px; color: var(--red); font-size: 12px; font-weight: 700; }
+    .text-link span { font-size: 18px; transition: transform .2s; }
+    .text-link:hover span { transform: translateX(4px); }
+    .intro-stat { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .stat { min-height: 142px; padding: 22px; border: 2px dashed #e4cbd3; border-radius: 18px; background: #fffafb; box-shadow: 4px 4px 0 #d9b6c4; }
+    .stat strong { display: block; margin-bottom: 9px; color: var(--green); font: 400 46px var(--display); }
+    .stat span { color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+    .history-section { padding: 82px 0 90px; background: #e8f7f5; background-image: radial-gradient(rgba(52,127,122,.1) 1.5px, transparent 1.5px); background-size: 18px 18px; }
+    .history-intro { max-width: 580px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .history-timeline { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 34px; margin: 42px 0 0; padding: 0; list-style: none; }
+    .history-timeline::before { position: absolute; top: 10px; bottom: 10px; left: 50%; width: 6px; border: 2px solid var(--green-dark); border-radius: 6px; background: repeating-linear-gradient(to bottom, #f0a3b8 0 14px, #62bdb6 14px 28px); content: ""; transform: translateX(-50%); }
+    .timeline-item { position: relative; padding: 20px 22px; border: 2px solid var(--green-dark); border-radius: 18px; background: #fffafb; box-shadow: 5px 5px 0 #e7a5b8; }
+    .timeline-item:nth-child(4n+2), .timeline-item:nth-child(4n+3) { box-shadow: 5px 5px 0 #78c9c2; }
+    .timeline-item:nth-child(even) { grid-column: 2; margin-top: 30px; }
+    .timeline-item:nth-child(odd) { grid-column: 1; }
+    .timeline-item:nth-child(odd)::after, .timeline-item:nth-child(even)::after { position: absolute; top: 30px; width: 18px; height: 18px; border: 3px solid var(--green-dark); border-radius: 50%; background: #f0a3b8; content: ""; }
+    .timeline-item:nth-child(odd)::after { right: -28px; }
+    .timeline-item:nth-child(even)::after { left: -28px; background: #78c9c2; }
+    .timeline-date { display: inline-block; margin-bottom: 8px; padding: 3px 11px; border: 2px solid var(--green-dark); border-radius: 999px; color: var(--green-dark); background: #f7c4d2; font: 400 19px var(--display); }
+    .timeline-item:nth-child(even) .timeline-date { background: #b6e4df; }
+    .timeline-item h3 { margin: 2px 0 6px; color: var(--green-dark); font: 400 28px/1.05 var(--display); }
+    .timeline-item p { margin: 0; color: #564953; font-size: 13px; font-weight: 700; line-height: 1.65; }
+    .history-sources { margin: 28px 0 0; color: var(--muted); font-size: 11px; }
+    .history-sources a { color: var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+    .discover { padding: 84px 0 96px; background: #f3e9ed; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 34px; }
+    .section-heading h2 { margin-bottom: 0; }
+    .section-heading p { max-width: 360px; margin-bottom: 4px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .heritage-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .heritage-tab { min-height: 58px; padding: 10px 14px; border: 2px solid var(--green-dark); border-radius: 14px; color: var(--green-dark); background: #fffafb; box-shadow: 3px 3px 0 #e7a5b8; font: 400 20px var(--display); text-align: left; cursor: pointer; transition: transform .2s, background .2s; }
+    .heritage-tab:nth-child(2) { box-shadow: 3px 3px 0 #78c9c2; }
+    .heritage-tab:hover { transform: translateY(-2px) rotate(-1deg); }
+    .heritage-tab[aria-selected="true"] { color: white; background: var(--green); }
+    .heritage-tab span { margin-right: 7px; color: var(--red); font: 700 11px var(--sans); }
+    .heritage-tab[aria-selected="true"] span { color: var(--gold); }
+    .heritage-panel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(230px, .85fr); gap: 28px; padding: 18px; border: 3px solid var(--green-dark); border-radius: 20px; background: #fffafb; box-shadow: 6px 6px 0 var(--red); }
+    .heritage-visual { overflow: hidden; border: 2px solid var(--green-dark); border-radius: 16px; background: linear-gradient(145deg, #f8d8dc, #a9ddd5); }
+    .heritage-art { display: block; width: 100%; height: auto; aspect-ratio: 520 / 280; }
+    .heritage-copy { align-self: center; padding: 12px; }
+    .heritage-kicker { color: var(--red); font: 400 17px var(--display); letter-spacing: .05em; }
+    .heritage-title { margin: 7px 0 10px; color: var(--green-dark); font: 400 clamp(30px, 4vw, 42px)/1 var(--display); }
+    .heritage-description { margin: 0 0 14px; color: var(--muted); font-size: 14px; font-weight: 700; line-height: 1.75; }
+    .heritage-link { color: var(--green); font-size: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+    .quote { padding: 88px 24px; color: #fff; text-align: center; background: #70485f; }
+    .quote .quote-mark { color: var(--gold); font: 58px var(--display); line-height: .8; }
+    .quote blockquote { max-width: 800px; margin: 18px auto 18px; font: 800 clamp(25px, 4vw, 39px)/1.25 var(--serif); }
+    .quote cite { color: #eccbd6; font-size: 11px; font-style: normal; letter-spacing: .14em; text-transform: uppercase; }
+
+    .regions { padding: 90px 0; }
+    .region-list { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #e5d1d8; }
+    .region { padding: 23px 15px 20px 0; border-bottom: 1px solid #e5d1d8; }
+    .region span { color: var(--red); font-size: 10px; letter-spacing: .1em; }
+    .region h3 { margin: 8px 0 5px; font: 400 27px var(--display); }
+    .region p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+
+    .regions { background: #fbf2f5; }
+    .region-explorer { display: grid; grid-template-columns: minmax(280px, .82fr) minmax(0, 1.18fr); gap: 42px; align-items: start; }
+    .map-column { position: sticky; top: 24px; padding: 22px; border: 3px solid var(--green-dark); border-radius: 22px; color: #fff7fa; background: linear-gradient(155deg, #347f7a, #193e43 78%); box-shadow: 6px 6px 0 var(--red); }
+    .map-caption { display: flex; justify-content: space-between; gap: 12px; align-items: center; color: rgba(247,244,237,.7); font-size: 10px; }
+    .map-caption strong { color: var(--gold); letter-spacing: .15em; text-transform: uppercase; }
+    .map-caption span { padding: 6px 9px; border: 1px solid rgba(255,255,255,.2); border-radius: 20px; }
+    .map-visual { position: relative; margin-top: 12px; }
+    .region-map { display: block; width: 100%; height: auto; }
+    .map-marker { position: absolute; z-index: 1; left: var(--map-x); top: var(--map-y); width: 27px; height: 27px; display: grid; place-items: center; padding: 0; transform: translate(-50%, -50%); border: 2px solid #fffafc; border-radius: 50%; color: var(--green-dark); background: var(--region-color); box-shadow: 2px 2px 0 rgba(25,62,67,.75); font-size: 10px; font-weight: 800; cursor: pointer; transition: transform .18s, box-shadow .18s; }
+    .map-marker:hover, .map-marker:focus-visible, .map-marker.active { z-index: 2; transform: translate(-50%, -50%) scale(1.18); box-shadow: 0 0 0 3px rgba(255,255,255,.82), 0 3px 8px rgba(44,23,36,.48); }
+    .map-marker:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .map-hint { margin: 8px 0 0; color: rgba(247,244,237,.76); font-size: 9px; line-height: 1.7; }
+    .map-hint a { color: #f5cad7; text-decoration: underline; text-underline-offset: 2px; }
+    .regional-food { margin: 22px 0 0; padding-top: 17px; border-top: 2px dashed rgba(255,255,255,.35); }
+    .food-heading { margin: 0 0 10px; color: var(--gold); font: 400 16px var(--display); letter-spacing: .08em; }
+    .art-definitions { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .food-art { display: block; width: 100%; height: 190px; overflow: hidden; border: 3px solid var(--green-dark); border-radius: 16px; background-color: #ffe2eb; background-image: radial-gradient(rgba(25,62,67,.12) 1.3px, transparent 1.3px); background-size: 12px 12px; box-shadow: 4px 4px 0 var(--gold); }
+    .food-art use { width: 100%; height: 100%; }
+    .food-name { margin: 13px 0 4px; color: #fff7fa; font: 400 27px/1 var(--display); }
+    .food-description { margin: 0; color: rgba(255,247,250,.88); font-size: 12px; font-weight: 700; line-height: 1.6; }
+    .food-note { margin: 8px 0 0; color: var(--gold); font-size: 9px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .region-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 20px; }
+    .region-tab { min-height: 43px; padding: 9px 10px; border: 2px solid #e5d1d8; border-radius: 12px; color: var(--green); background: #fffafb; text-align: left; font-size: 11px; font-weight: 800; line-height: 1.35; cursor: pointer; transition: color .18s, background .18s, border-color .18s; }
+    .region-tab:hover, .region-tab[aria-selected="true"] { border-color: var(--region-color); color: var(--green-dark); background: var(--region-color); }
+    .region-tab span { display: block; margin-bottom: 2px; color: var(--region-color); font-size: 9px; font-weight: 700; }
+    .region-tab[aria-selected="true"] span { color: var(--green-dark); }
+    .region-panel { min-height: 470px; padding: 30px; border: 2px solid #193e43; border-radius: 20px; background: #fffafb; box-shadow: 5px 5px 0 #83cfc6; }
+    .region-kicker { color: var(--red); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .region-panel h3 { margin: 9px 0 7px; color: var(--green); font: 400 clamp(34px, 4vw, 46px)/1 var(--display); }
+    .region-capital { margin-bottom: 24px; color: var(--muted); font-size: 12px; }
+    .region-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 23px; }
+    .metric { padding: 13px 15px; border: 2px dashed #e5c4d0; border-radius: 14px; background: #fff1f5; }
+    .metric span { display: block; margin-bottom: 5px; color: var(--muted); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+    .metric strong { color: var(--green); font: 400 25px var(--display); }
+    .region-description { margin: 0 0 20px; color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .region-details { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+    .detail { padding: 14px 0; border-top: 1px solid #ebdce1; }
+    .detail h4 { margin: 0 0 6px; color: var(--red); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+    .detail p { margin: 0; color: #5b4b54; font-size: 11px; line-height: 1.65; }
+    .region-music { margin-top: 18px; padding: 16px; border: 2px solid #78c9c2; border-radius: 14px; background: #e9f4f1; }
+    .region-music h4 { margin: 0 0 5px; color: var(--green-dark); font: 400 21px var(--display); }
+    .region-music p { margin: 0 0 11px; color: #5b4b54; font-size: 11px; line-height: 1.6; }
+    .region-music a { display: inline-block; padding: 9px 13px; border: 2px solid var(--green-dark); border-radius: 10px; color: white; background: var(--green-dark); font-size: 10px; font-weight: 800; text-decoration: none; }
+    .region-music a:hover, .region-music a:focus-visible { color: var(--green-dark); background: white; }
+    .region-music small { display: block; margin-top: 8px; color: #5b4b54; font-size: 9px; }
+    .data-note { margin: 15px 0 0; color: #81717a; font-size: 9px; line-height: 1.6; }
+    .data-note a { color: var(--red); text-decoration: underline; text-underline-offset: 2px; }
+
+    .visit { padding: 70px 0; color: white; background: var(--red); }
+    .visit-grid { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .visit h2 { margin: 12px 0 8px; font: 400 clamp(38px, 5vw, 58px)/1 var(--display); }
+    .visit p { margin: 0; color: rgba(255,255,255,.83); font-size: 13px; }
+    .visit .button { flex-shrink: 0; color: var(--green-dark); background: #f8dfe7; }
+
+    footer { padding: 28px 0; color: #ead9e0; background: var(--green-dark); }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 10px; }
+    .footer-brand { color: white; font: 800 17px var(--serif); }
+    .footer-note { text-align: right; line-height: 1.7; }
+
+    .assistant-launcher { position: fixed; z-index: 20; right: 24px; bottom: 22px; width: 58px; height: 58px; display: grid; place-items: center; border: 0; border-radius: 50%; color: var(--green-dark); background: #f0c5d2; box-shadow: 0 6px 24px rgba(56,36,49,.28); cursor: pointer; transition: transform .2s, box-shadow .2s; }
+    .assistant-launcher:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(56,36,49,.34); }
+    .assistant-launcher svg { width: 25px; height: 25px; }
+    .assistant-panel { position: fixed; z-index: 21; right: 24px; bottom: 94px; width: min(380px, calc(100vw - 32px)); height: min(560px, calc(100vh - 112px)); display: flex; flex-direction: column; overflow: hidden; border: 3px solid var(--green-dark); border-radius: 20px; background: #fffafb; box-shadow: 5px 5px 0 var(--red); }
+    .assistant-panel[hidden] { display: none; }
+    .assistant-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 17px 18px; color: white; background: var(--green); }
+    .assistant-heading { display: flex; align-items: center; gap: 11px; }
+    .assistant-emblem { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid rgba(231,185,201,.7); border-radius: 50%; color: var(--gold); font-size: 17px; }
+    .assistant-head h2 { margin: 0; font: 400 22px var(--display); }
+    .assistant-head p { margin: 4px 0 0; color: rgba(255,255,255,.7); font-size: 9px; }
+    .assistant-close { width: 32px; height: 32px; border: 1px solid rgba(255,255,255,.3); color: white; background: transparent; font-size: 18px; cursor: pointer; }
+    .assistant-messages { flex: 1; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; padding: 16px; }
+    .chat-message { max-width: 90%; padding: 11px 13px; font-size: 12px; line-height: 1.65; white-space: pre-line; }
+    .chat-assistant { align-self: flex-start; border: 1px solid #ead8df; color: #4b3b44; background: white; }
+    .chat-user { align-self: flex-end; color: white; background: var(--green); }
+    .assistant-suggestions { display: flex; gap: 7px; overflow-x: auto; padding: 0 14px 12px; }
+    .assistant-suggestions button { flex: 0 0 auto; padding: 7px 10px; border: 1px solid #e4bdca; color: var(--green); background: #faf0f3; font-size: 10px; cursor: pointer; }
+    .assistant-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid #eadce1; background: white; }
+    .assistant-form input { min-width: 0; flex: 1; height: 42px; padding: 0 12px; border: 1px solid #e4d3da; color: var(--ink); background: #fffafb; font: 12px var(--sans); }
+    .assistant-form input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .assistant-send { width: 44px; height: 42px; border: 0; color: white; background: var(--red); font-size: 17px; cursor: pointer; }
+    .assistant-privacy { margin: 0; padding: 0 14px 10px; color: #8c7782; background: white; font-size: 9px; text-align: center; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      .topbar { min-height: 78px; gap: 2px; padding: 7px 16px; line-height: 1.2; }
+      .topbar .developer-credit { white-space: normal; }
+      header { top: 78px; }
+      .nav { min-height: 70px; }
+      .menu-toggle { display: block; }
+      .nav-links { position: absolute; top: 70px; left: 0; right: 0; display: none; padding: 22px 24px; flex-direction: column; align-items: flex-start; gap: 20px; background: var(--green-dark); }
+      .nav-links.open { display: flex; }
+      .nav-cta { margin-top: 2px; }
+      .hero { min-height: 650px; }
+      .hero::before { background-position: 58% center; }
+      .hero-content { padding-top: 95px; }
+      .hero-copy { font-size: 14px; }
+      .hero-note { right: 18px; bottom: 20px; font-size: 9px; }
+      .intro, .regions { padding: 65px 0; }
+      .intro-grid { grid-template-columns: 1fr; gap: 30px; }
+      .intro-stat { gap: 8px; }
+      .stat { min-height: 120px; padding: 16px 10px; }
+      .stat strong { font-size: 33px; }
+      .discover { padding: 65px 0; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 14px; }
+      .heritage-tabs { gap: 8px; }
+      .heritage-tab { padding: 9px 7px; font-size: 16px; text-align: center; }
+      .heritage-tab span { display: block; margin: 0 0 2px; }
+      .heritage-panel { grid-template-columns: 1fr; gap: 10px; }
+      .heritage-art { aspect-ratio: 520 / 280; }
+      .heritage-copy { padding: 10px 6px 6px; }
+      .history-section { padding: 64px 0; }
+      .history-timeline { grid-template-columns: 1fr; gap: 16px; margin-left: 12px; padding-left: 24px; }
+      .history-timeline::before { left: 5px; }
+      .timeline-item:nth-child(odd), .timeline-item:nth-child(even) { grid-column: 1; margin-top: 0; }
+      .timeline-item:nth-child(odd)::after, .timeline-item:nth-child(even)::after { right: auto; left: -34px; }
+      .region-list { grid-template-columns: repeat(2, 1fr); column-gap: 18px; }
+      .region-explorer { grid-template-columns: 1fr; gap: 24px; }
+      .map-column { position: static; padding: 18px; }
+      .region-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .region-panel { min-height: 0; padding: 22px 18px; }
+      .region-details { grid-template-columns: 1fr; }
+      .assistant-launcher { right: 14px; bottom: 14px; width: 54px; height: 54px; }
+      .assistant-panel { right: 14px; bottom: 78px; width: calc(100vw - 28px); height: min(560px, calc(100vh - 94px)); }
+      .visit { padding: 56px 0; }
+      .visit-grid { align-items: flex-start; flex-direction: column; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+      .footer-note { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+
+    body { color: var(--ink); background: #11120f; }
+    .topbar { color: #bcb7a9; background: #171814; border-bottom: 1px solid rgba(198,167,108,.2); }
+    .topbar strong { color: var(--gold); font: 600 18px var(--display); letter-spacing: .12em; }
+    .topbar .developer-credit { color: #c8b994; }
+    header { color: #f3efe5; }
+    .nav { border-bottom-color: rgba(224,211,182,.24); }
+    .brand { font-family: var(--sans); font-size: 15px; font-weight: 600; letter-spacing: .02em; }
+    .brand small { color: #c6a76c; }
+    .brand-mark { border-color: var(--gold); color: var(--gold); }
+    .nav-links { gap: 18px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .nav-links a:not(.nav-cta):hover { color: var(--gold); }
+    .nav-cta { border: 1px solid rgba(224,211,182,.62); border-radius: 2px; letter-spacing: .08em; }
+    .nav-cta:hover { color: #171814; background: var(--gold); }
+    .menu-toggle { color: #f3efe5; }
+
+    .hero { min-height: 740px; background: #171814; }
+    .hero::before {
+      background: linear-gradient(90deg, rgba(15,16,13,.94) 0%, rgba(15,16,13,.76) 42%, rgba(15,16,13,.15) 100%), url("food-photos/museum-gallery.jpg") center 52% / cover;
+      transform: none;
+    }
+    .hero-content { padding-top: 96px; }
+    .eyebrow { color: var(--gold); font: 500 14px var(--sans); letter-spacing: .17em; }
+    .eyebrow::before { background: var(--gold); }
+    h1 { font: 500 clamp(58px, 8vw, 100px)/.91 var(--display); letter-spacing: -.025em; text-shadow: none; }
+    h1 em { color: #d3b77f; font-weight: 400; }
+    .hero-copy { max-width: 540px; color: rgba(243,239,229,.8); font-size: 14px; font-weight: 400; line-height: 1.9; }
+    .button { border: 1px solid var(--gold); border-radius: 2px; font-weight: 600; letter-spacing: .04em; }
+    .button-primary { color: #171814; background: var(--gold); }
+    .button-primary:hover { background: #dfc58e; }
+    .button-outline { border-color: rgba(243,239,229,.62); color: #f3efe5; background: rgba(20,21,17,.22); }
+    .button-outline:hover { color: #171814; background: #eee9dd; }
+    .hero-note { border: 1px solid rgba(226,211,177,.55); border-radius: 2px; color: #eee9dd; background: rgba(26,27,22,.86); font-size: 10px; font-weight: 500; letter-spacing: .1em; transform: none; }
+
+    .intro, .regions { color: var(--ink); background: #141511; }
+    .intro h2, .section-heading h2, .visit h2 { font: 500 clamp(38px, 5vw, 60px)/.98 var(--display); letter-spacing: -.015em; }
+    .intro-copy, .section-heading p, .history-intro { color: var(--muted); font-weight: 400; }
+    .text-link { color: var(--gold); letter-spacing: .04em; }
+    .stat { border: 1px solid rgba(198,167,108,.28); border-radius: 2px; background: linear-gradient(145deg,#22231e,#191a16); box-shadow: inset 0 1px rgba(255,255,255,.04), 0 14px 28px rgba(0,0,0,.2); }
+    .stat strong { color: var(--gold); font: 500 46px var(--display); }
+    .stat span { color: #c2bdaf; }
+
+    .history-section { background: #10110e; background-image: none; }
+    .history-timeline { gap: 20px 34px; }
+    .history-timeline::before { width: 1px; border: 0; border-radius: 0; background: linear-gradient(to bottom, transparent, var(--gold), transparent); }
+    .timeline-item { border: 1px solid rgba(198,167,108,.26); border-radius: 2px; background: linear-gradient(145deg,#20211c,#171814); box-shadow: 0 12px 26px rgba(0,0,0,.2); transition: transform .25s, border-color .25s, box-shadow .25s; }
+    .timeline-item:hover { transform: translateY(-3px); border-color: rgba(198,167,108,.65); box-shadow: 0 18px 34px rgba(0,0,0,.32); }
+    .timeline-item:nth-child(4n+2), .timeline-item:nth-child(4n+3) { box-shadow: 0 12px 26px rgba(0,0,0,.2); }
+    .timeline-item:nth-child(odd)::after, .timeline-item:nth-child(even)::after { width: 10px; height: 10px; border: 1px solid var(--gold); border-radius: 50%; background: #171814; }
+    .timeline-date, .timeline-item:nth-child(even) .timeline-date { padding: 3px 0; border: 0; border-radius: 0; color: var(--gold); background: transparent; font: 600 17px var(--display); }
+    .timeline-item h3 { color: #eee9dd; font: 500 27px/1.05 var(--display); }
+    .timeline-item p { color: #b9b4a7; font-size: 12px; font-weight: 400; }
+    .history-sources { color: #9e998c; }
+    .history-sources a { color: var(--gold); }
+
+    .discover { background: #171814; }
+    .heritage-tab { border: 1px solid rgba(198,167,108,.28); border-radius: 2px; color: #d8d2c4; background: #20211c; box-shadow: none; font: 500 19px var(--display); transition: border-color .2s, color .2s, background .2s; }
+    .heritage-tab:nth-child(2) { box-shadow: none; }
+    .heritage-tab:hover { transform: none; border-color: var(--gold); color: var(--gold); }
+    .heritage-tab[aria-selected="true"] { border-color: var(--gold); color: #171814; background: var(--gold); }
+    .heritage-tab span, .heritage-tab[aria-selected="true"] span { color: inherit; }
+    .heritage-panel { gap: 32px; padding: 18px; border: 1px solid rgba(198,167,108,.34); border-radius: 2px; background: linear-gradient(145deg,#23241f,#171814); box-shadow: 0 24px 54px rgba(0,0,0,.32); }
+    .heritage-visual { overflow: hidden; min-height: 280px; border: 1px solid rgba(198,167,108,.34); border-radius: 2px; background: #191a16; perspective: 1000px; }
+    .heritage-photo { display: block; width: 100%; height: 100%; min-height: 280px; aspect-ratio: 520 / 280; object-fit: cover; transition: transform .55s; }
+    .heritage-visual:hover .heritage-photo { transform: scale(1.035); }
+    .heritage-copy { padding: 18px; }
+    .heritage-kicker { color: var(--gold); font: 500 13px var(--sans); letter-spacing: .15em; text-transform: uppercase; }
+    .heritage-title { color: #f0ebdf; font: 500 clamp(32px, 4vw, 48px)/.98 var(--display); }
+    .heritage-description { color: #b9b4a7; font-size: 13px; font-weight: 400; }
+    .heritage-link { color: var(--gold); }
+
+    .quote { border-block: 1px solid rgba(198,167,108,.25); color: #eee9dd; background: #22231e; }
+    .quote .quote-mark { color: var(--gold); font: 500 64px var(--display); }
+    .quote blockquote { font: 500 clamp(26px, 4vw, 40px)/1.2 var(--display); }
+    .quote cite { color: #c6b995; }
+
+    .region-list { border-color: rgba(198,167,108,.22); }
+    .region { border-color: rgba(198,167,108,.22); }
+    .region span { color: var(--gold); }
+    .region h3 { color: #eee9dd; font: 500 27px var(--display); }
+    .region p { color: var(--muted); }
+    .map-column { border: 1px solid rgba(198,167,108,.48); border-radius: 2px; color: #eee9dd; background: radial-gradient(ellipse at 50% 0%,#34342c 0%,#20211c 64%,#171814 100%); box-shadow: 0 24px 48px rgba(0,0,0,.32); }
+    .map-caption { color: #c6c0b1; }
+    .map-caption strong, .food-heading, .food-note { color: var(--gold); }
+    .map-caption span { border-color: rgba(198,167,108,.35); border-radius: 2px; }
+    .map-marker { border: 1px solid #e8dfc9; border-radius: 50%; color: #171814; box-shadow: 0 3px 10px rgba(0,0,0,.5); }
+    .map-marker:focus-visible { outline-color: var(--gold); }
+    .map-hint { color: #b7b2a5; }
+    .map-hint a { color: #d6bd82; }
+    .regional-food { border-top: 1px solid rgba(198,167,108,.3); }
+    .food-art { height: 190px; border: 1px solid rgba(198,167,108,.4); border-radius: 2px; background: #171814; background-image: none; box-shadow: 0 12px 28px rgba(0,0,0,.3); object-fit: cover; }
+    .food-name { color: #eee9dd; font: 500 28px/1 var(--display); }
+    .food-description { color: #c5c0b4; font-weight: 400; }
+    .food-note { font-size: 9px; font-weight: 500; }
+    .region-tab { border: 1px solid rgba(198,167,108,.2); border-radius: 2px; color: #d8d2c4; background: #1d1e19; font-weight: 500; }
+    .region-tab:hover, .region-tab[aria-selected="true"] { border-color: var(--region-color); color: #171814; background: var(--region-color); }
+    .region-tab span { color: var(--gold); }
+    .region-panel { border: 1px solid rgba(198,167,108,.34); border-radius: 2px; background: linear-gradient(145deg,#22231e,#181915); box-shadow: 0 20px 42px rgba(0,0,0,.32); }
+    .region-kicker, .detail h4 { color: var(--gold); }
+    .region-panel h3 { color: #eee9dd; font: 500 clamp(34px, 4vw, 48px)/1 var(--display); }
+    .region-capital, .region-description { color: var(--muted); }
+    .metric { border: 1px solid rgba(198,167,108,.25); border-radius: 2px; background: rgba(255,255,255,.025); }
+    .metric span, .data-note { color: #aaa597; }
+    .metric strong { color: var(--gold); font: 500 25px var(--display); }
+    .detail { border-color: rgba(198,167,108,.2); }
+    .detail p, .region-music p, .region-music small { color: #c0bbaf; }
+    .region-music { border: 1px solid rgba(198,167,108,.32); border-radius: 2px; background: #1b1c17; }
+    .region-music h4 { color: #eee9dd; font: 500 22px var(--display); }
+    .region-music a { border: 1px solid var(--gold); border-radius: 2px; color: #171814; background: var(--gold); }
+    .region-music a:hover, .region-music a:focus-visible { color: var(--gold); background: transparent; }
+    .data-note a { color: var(--gold); }
+
+    .visit { border-top: 1px solid rgba(198,167,108,.3); color: #eee9dd; background: linear-gradient(110deg,#24251f,#171814 78%); }
+    .visit p { color: #c0bbaf; }
+    .visit .button { border-color: var(--gold); color: #171814; background: var(--gold); }
+    footer { border-top: 1px solid rgba(198,167,108,.2); color: #aaa597; background: #10110e; }
+    .footer-brand { color: #eee9dd; font: 600 16px var(--sans); }
+    .footer-note { color: #aaa597; }
+
+    .assistant-launcher { border: 1px solid #d5bd85; color: #171814; background: var(--gold); box-shadow: 0 8px 26px rgba(0,0,0,.48); }
+    .assistant-panel { border: 1px solid rgba(198,167,108,.55); border-radius: 2px; background: #20211c; box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+    .assistant-head { border-bottom: 1px solid rgba(198,167,108,.3); background: #292a23; }
+    .assistant-emblem { border-color: rgba(198,167,108,.55); color: var(--gold); }
+    .assistant-head h2 { color: #eee9dd; font: 500 23px var(--display); }
+    .assistant-head p, .assistant-privacy { color: #b2ad9e; }
+    .assistant-close { border-color: rgba(198,167,108,.4); }
+    .assistant-messages { background: #1b1c17; }
+    .chat-message { border-radius: 2px; }
+    .chat-assistant { border-color: rgba(198,167,108,.22); color: #e2ddcf; background: #282922; }
+    .chat-user { color: #181914; background: #c6a76c; }
+    .assistant-suggestions button { border-color: rgba(198,167,108,.35); border-radius: 2px; color: #e2ddcf; background: #292a23; }
+    .assistant-form { border-color: rgba(198,167,108,.25); background: #20211c; }
+    .assistant-form input { border-color: rgba(198,167,108,.3); border-radius: 2px; color: #eee9dd; background: #171814; font-family: var(--sans); }
+    .assistant-send { color: #171814; background: var(--gold); }
+    .assistant-privacy { background: #20211c; }
+
+    @media (max-width: 760px) {
+      .hero { min-height: 680px; }
+      .hero::before { background: linear-gradient(90deg,rgba(15,16,13,.91),rgba(15,16,13,.46)), url("food-photos/museum-gallery.jpg") 58% center / cover; }
+      .nav-links { background: #171814; }
+      .heritage-visual, .heritage-photo { min-height: 220px; }
+      .timeline-item:nth-child(odd)::after, .timeline-item:nth-child(even)::after { left: -34px; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="art-definitions" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="food-plate" x2="0" y2="1"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#d8c8ad"/></linearGradient>
+      <linearGradient id="food-pastry" x2="0" y2="1"><stop stop-color="#ffe4a0"/><stop offset=".55" stop-color="#e5a84e"/><stop offset="1" stop-color="#a85d36"/></linearGradient>
+      <linearGradient id="food-ceramic" x2=".8" y2="1"><stop stop-color="#dc9668"/><stop offset=".55" stop-color="#aa604b"/><stop offset="1" stop-color="#754237"/></linearGradient>
+      <linearGradient id="food-sauce" x2="0" y2="1"><stop stop-color="#e6a14e"/><stop offset="1" stop-color="#a94035"/></linearGradient>
+      <linearGradient id="food-fish" x2="0" y2="1"><stop stop-color="#e3d9bd"/><stop offset=".55" stop-color="#9ab6ae"/><stop offset="1" stop-color="#536c65"/></linearGradient>
+      <linearGradient id="food-tea-glass" x2="0" y2="1"><stop stop-color="#f8d774"/><stop offset=".38" stop-color="#c78737"/><stop offset="1" stop-color="#67482b"/></linearGradient>
+    </defs>
+    <symbol id="food-pastilla" viewBox="0 0 520 230">
+      <ellipse cx="260" cy="184" rx="154" ry="25" fill="#8fc8c0" stroke="#193e43" stroke-width="7"/>
+      <ellipse cx="260" cy="169" rx="134" ry="37" fill="url(#food-plate)" stroke="#193e43" stroke-width="5"/>
+      <ellipse cx="260" cy="151" rx="108" ry="48" fill="#a45b35" stroke="#193e43" stroke-width="7"/>
+      <ellipse cx="260" cy="143" rx="101" ry="43" fill="url(#food-pastry)" stroke="#f8d98c" stroke-width="4"/>
+      <path d="M171 143q89-49 178 0M182 160q78-41 156 0M202 111l116 67m-116 0 116-67" fill="none" stroke="#fff2ce" stroke-width="4" opacity=".8"/>
+      <path d="M215 121l9-13 9 13m37 5 10-14 10 14m-83 43 9-13 9 13m48 0 9-13 9 13" fill="none" stroke="#b87740" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M242 132l10-8 9 8m-39 24 11-8 8 8m42-21 10-8 8 8" fill="none" stroke="#fff5df" stroke-width="5" stroke-linecap="round"/>
+      <g fill="#f5e6bf" stroke="#b87b45" stroke-width="2"><ellipse cx="225" cy="144" rx="8" ry="4" transform="rotate(-25 225 144)"/><ellipse cx="288" cy="154" rx="8" ry="4" transform="rotate(28 288 154)"/><ellipse cx="265" cy="126" rx="7" ry="4" transform="rotate(-12 265 126)"/></g>
+    </symbol>
+    <symbol id="food-karane" viewBox="0 0 520 230">
+      <ellipse cx="260" cy="184" rx="150" ry="24" fill="#df9eb0" stroke="#193e43" stroke-width="7"/>
+      <ellipse cx="260" cy="169" rx="130" ry="31" fill="url(#food-plate)" stroke="#193e43" stroke-width="5"/>
+      <path d="M163 145q6-66 97-66t97 66l-20 26H184z" fill="#d2a24f" stroke="#193e43" stroke-width="7" stroke-linejoin="round"/>
+      <ellipse cx="260" cy="145" rx="97" ry="24" fill="#f2d27d" stroke="#a56f3c" stroke-width="4"/>
+      <path d="M178 145q82-29 164 0" fill="none" stroke="#fff0c1" stroke-width="5" opacity=".8"/>
+      <g fill="#4a8d62"><path d="M208 126q8-17 21-4-7 12-21 4zm84 10q8-17 21-4-7 12-21 4z"/><path d="M219 135l10-17m70 28 10-17" stroke="#193e43" stroke-width="2"/></g>
+      <g fill="#6d4c32"><circle cx="241" cy="144" r="3"/><circle cx="269" cy="134" r="3"/><circle cx="277" cy="151" r="3"/><circle cx="194" cy="151" r="3"/><circle cx="324" cy="150" r="3"/></g>
+      <path d="M187 114q-10-14 0-27m145 27q10-14 0-27" fill="none" stroke="#fffafb" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+    </symbol>
+    <symbol id="food-tajine" viewBox="0 0 520 230">
+      <ellipse cx="260" cy="186" rx="151" ry="23" fill="#d998a9" stroke="#193e43" stroke-width="7"/>
+      <ellipse cx="260" cy="171" rx="130" ry="30" fill="url(#food-plate)" stroke="#193e43" stroke-width="5"/>
+      <path d="M161 139q9 64 99 64t99-64z" fill="url(#food-ceramic)" stroke="#193e43" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M174 139l86-91 86 91q-86 31-172 0z" fill="url(#food-ceramic)" stroke="#193e43" stroke-width="8" stroke-linejoin="round"/>
+      <ellipse cx="260" cy="139" rx="97" ry="22" fill="url(#food-sauce)" stroke="#6e3d32" stroke-width="4"/>
+      <path d="M194 141q29-28 55-5t53-6q20-14 32-3" fill="none" stroke="#f3bd62" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="220" cy="136" r="12" fill="#669157" stroke="#193e43" stroke-width="3"/><circle cx="220" cy="136" r="5" fill="#cf7a47"/>
+      <circle cx="296" cy="146" r="12" fill="#759b54" stroke="#193e43" stroke-width="3"/><circle cx="296" cy="146" r="5" fill="#d28352"/>
+      <path d="M236 125l13-10 14 15m30-13 12-10" fill="none" stroke="#f4d97f" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="260" cy="48" r="14" fill="#c17d57" stroke="#193e43" stroke-width="6"/>
+      <path d="M183 167q77 25 154 0m-137 14q60 20 120 0" fill="none" stroke="#f4d6aa" stroke-width="3" opacity=".8"/>
+      <path d="M185 85l-11-8m151 8 11-8" stroke="#193e43" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="food-couscous" viewBox="0 0 520 230">
+      <ellipse cx="260" cy="188" rx="154" ry="24" fill="#df9eb0" stroke="#193e43" stroke-width="7"/>
+      <ellipse cx="260" cy="171" rx="132" ry="34" fill="url(#food-plate)" stroke="#193e43" stroke-width="5"/>
+      <path d="M151 112q10 87 109 87t109-87z" fill="#e8d2ac" stroke="#193e43" stroke-width="7"/>
+      <ellipse cx="260" cy="112" rx="110" ry="46" fill="#d2a14e" stroke="#193e43" stroke-width="6"/>
+      <ellipse cx="260" cy="104" rx="89" ry="37" fill="#f3d993" stroke="#a8753c" stroke-width="3"/>
+      <g fill="#e8c76f" opacity=".95">
+        <circle cx="190" cy="104" r="3"/><circle cx="204" cy="90" r="3"/><circle cx="217" cy="110" r="3"/><circle cx="229" cy="86" r="3"/>
+        <circle cx="243" cy="104" r="3"/><circle cx="258" cy="82" r="3"/><circle cx="272" cy="100" r="3"/><circle cx="286" cy="86" r="3"/>
+        <circle cx="300" cy="108" r="3"/><circle cx="316" cy="92" r="3"/><circle cx="329" cy="111" r="3"/>
+      </g>
+      <path d="M237 111q22-38 45 0l-10 20h-27z" fill="#a24b37" stroke="#65372d" stroke-width="4"/>
+      <path d="M244 107q15-24 31 0" fill="none" stroke="#e6b153" stroke-width="6"/>
+      <g stroke="#4f875b" stroke-width="4"><path d="M186 92l17-18m-6 28 20-21m84 39 15-19m-4 30 19-24"/><path d="M181 81l9 1m103 28 9 2"/></g>
+      <circle cx="207" cy="118" r="8" fill="#a8753c"/><circle cx="316" cy="122" r="8" fill="#a8753c"/>
+      <path d="M177 154q83 18 166 0" fill="none" stroke="#fffaf0" stroke-width="4" opacity=".8"/>
+    </symbol>
+    <symbol id="food-sardines" viewBox="0 0 520 230">
+      <ellipse cx="260" cy="187" rx="156" ry="24" fill="#85c8c0" stroke="#193e43" stroke-width="7"/>
+      <ellipse cx="260" cy="170" rx="135" ry="32" fill="url(#food-plate)" stroke="#193e43" stroke-width="5"/>
+      <path d="M143 124q44-63 116-8 58 45 122-5-40 73-122 38-79 34-116-25zm238-13 34-32-8 46 20 38-47-21z" fill="url(#food-fish)" stroke="#193e43" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M171 126q29-32 75-14m-64 26q34-30 70-12m119-16q-37 25-74 19m58-34q-3 15 2 28" fill="none" stroke="#e9e2d0" stroke-width="4" opacity=".8"/>
+      <path d="M227 121q-12 17-11 34m23-33q-12 17-11 34m22-30q-10 15-9 29" fill="none" stroke="#193e43" stroke-width="4" opacity=".8"/>
+      <circle cx="173" cy="119" r="5" fill="#193e43"/><circle cx="179" cy="117" r="2" fill="#fffafb"/>
+      <path d="M199 170l18-6m27 13 19-6m56 2 17-7" stroke="#6e9a60" stroke-width="5" stroke-linecap="round"/>
+      <path d="M289 150q17-17 32-2m-20 1 4-15" fill="none" stroke="#bd6684" stroke-width="4" stroke-linecap="round"/>
+      <path d="M335 167q15-9 28-1m-15-9 3-9" fill="none" stroke="#4f875b" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="food-tanjia" viewBox="0 0 520 230">
+      <ellipse cx="260" cy="190" rx="132" ry="21" fill="#8fc8c0" stroke="#193e43" stroke-width="7"/>
+      <ellipse cx="260" cy="174" rx="113" ry="29" fill="url(#food-plate)" stroke="#193e43" stroke-width="5"/>
+      <path d="M176 76q-8-20 15-24h138q23 4 15 24l-15 103q-7 29-69 29t-69-29z" fill="url(#food-ceramic)" stroke="#193e43" stroke-width="8"/>
+      <path d="M188 78q72 15 144 0" fill="none" stroke="#532f29" stroke-width="8"/>
+      <path d="M205 96q55-19 110 0m-115 18q60 20 120 0m-113 17q54-18 106 0m-98 17q43 16 86 0" fill="none" stroke="#f1c48b" stroke-width="4" opacity=".8"/>
+      <path d="M221 58q39-15 78 0" fill="none" stroke="#e9b86b" stroke-width="6" stroke-linecap="round"/>
+      <path d="M233 36q-12-17 1-30m42 30q-12-17 1-30" fill="none" stroke="#fffafb" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+      <path d="M203 155l18-10 12 16 18-11 13 15 20-13 18 11 17-11" fill="none" stroke="#b75e46" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="229" cy="145" r="7" fill="#e6c45e"/><circle cx="289" cy="145" r="7" fill="#769451"/>
+    </symbol>
+    <symbol id="food-tea" viewBox="0 0 520 230">
+      <path d="M194 66h132v125q0 12-13 12h-106q-13 0-13-12z" fill="url(#food-tea-glass)" stroke="#193e43" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M325 94h22q34 0 26 38-5 25-48 24" fill="none" stroke="#193e43" stroke-width="8"/>
+      <path d="M204 81h112m-112 6h112" stroke="#fff6d8" stroke-width="4" opacity=".8"/>
+      <path d="M211 162h98m-93 7h88" stroke="#f6db97" stroke-width="3" opacity=".8"/>
+      <path d="M222 124q8-26 31-20-4 22-31 20zm31-9q15-27 37-13-12 22-37 13zm25 17q8-22 26-18-4 19-26 18z" fill="#57865a" stroke="#193e43" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M238 119l-9-17m41 15 8-20m17 30 9-15" stroke="#416746" stroke-width="3"/>
+      <path d="M226 48q-10-14 1-27m40 27q-10-14 1-27m39 27q-10-14 1-27" fill="none" stroke="#fffafb" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+      <path d="M181 203h175" stroke="#193e43" stroke-width="7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="food-harira" viewBox="0 0 520 230">
+      <ellipse cx="260" cy="188" rx="154" ry="24" fill="#df9eb0" stroke="#193e43" stroke-width="7"/>
+      <path d="M148 110q9 84 112 84t112-84z" fill="#e8d1b3" stroke="#193e43" stroke-width="7" stroke-linejoin="round"/>
+      <ellipse cx="260" cy="110" rx="112" ry="46" fill="url(#food-sauce)" stroke="#193e43" stroke-width="7"/>
+      <path d="M177 108q39-27 78 0t80 0" fill="none" stroke="#f0be71" stroke-width="7"/>
+      <g fill="#e8c879"><circle cx="205" cy="98" r="7"/><circle cx="236" cy="119" r="6"/><circle cx="285" cy="93" r="7"/><circle cx="319" cy="116" r="6"/></g>
+      <g fill="#fff1d2"><circle cx="217" cy="111" r="5"/><circle cx="269" cy="101" r="5"/><circle cx="301" cy="123" r="5"/></g>
+      <path d="M247 106q17-27 35-1m-28 4 22-2m-45 19q8-11 17-11" fill="none" stroke="#4f875b" stroke-width="5" stroke-linecap="round"/>
+      <path d="M368 52 329 123" stroke="#c6a978" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="366" cy="51" rx="9" ry="6" transform="rotate(-60 366 51)" fill="#d7bd8c" stroke="#193e43" stroke-width="3"/>
+      <path d="M181 76q-12-15 1-29m155 29q12-15-1-29" fill="none" stroke="#fffafb" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+    </symbol>
+    <symbol id="heritage-medina" viewBox="0 0 520 280">
+      <path d="M0 235h520v45H0z" fill="#c8875b" stroke="#193e43" stroke-width="8"/>
+      <path d="M24 233V88h105v145M18 88h117l-18-20H39z" fill="#e9b77d" stroke="#193e43" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M44 117h65v116H44z" fill="#427e7d" stroke="#193e43" stroke-width="6"/>
+      <path d="M54 233v-67q0-24 23-24t23 24v67" fill="#175456" stroke="#193e43" stroke-width="5"/>
+      <path d="M53 118h48m-43 9h38m-33 10h28" stroke="#f1d2a3" stroke-width="4"/>
+      <path d="M157 235V56h128v179M148 56h146l-22-21H171z" fill="#bd7956" stroke="#193e43" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M177 92h88v143h-88z" fill="#f3d9b2" stroke="#193e43" stroke-width="6"/>
+      <path d="M194 235v-79q0-27 27-27t27 27v79" fill="#317477" stroke="#193e43" stroke-width="6"/>
+      <path d="M211 132v103m20-103v103" stroke="#f2d2a2" stroke-width="4"/>
+      <path d="M181 91h80m-72 11h64" stroke="#a86448" stroke-width="4"/>
+      <path d="M322 234V103h108v131M314 103h124l-15-18h-92z" fill="#e4b376" stroke="#193e43" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M343 134h66v100h-66z" fill="#4a8381" stroke="#193e43" stroke-width="6"/>
+      <path d="M356 234v-48q0-21 20-21t20 21v48" fill="#163f43" stroke="#193e43" stroke-width="5"/>
+      <path d="M347 136h58m-51 9h44" stroke="#f2d2a2" stroke-width="4"/>
+      <path d="M25 242l38-4m14 15 37-3m43-9 37-4m20 16 40-3m39-10 42-4m29 15 48-3m29-9 43-4" stroke="#f4d0a2" stroke-width="4"/>
+      <path d="M465 235v-66m0-4v-12m0 12-20-18m20 18 20-18" fill="none" stroke="#193e43" stroke-width="6" stroke-linecap="round"/>
+      <path d="M444 153q20-15 41 0m-37-8q17-13 34 0" fill="none" stroke="#5d8a5a" stroke-width="5"/>
+      <path d="M301 67l7-14m-1 27 12-11m-20 1-13-8" stroke="#fff8e9" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="heritage-craft" viewBox="0 0 520 280">
+      <path d="M0 0h520v280H0z" fill="#e8c89c"/>
+      <path d="M0 0h520v85H0z" fill="#2c7776" stroke="#193e43" stroke-width="7"/>
+      <path d="M22 18l24 14-24 14-24-14zm68 0 24 14-24 14-24-14zm68 0 24 14-24 14-24-14zm68 0 24 14-24 14-24-14zm68 0 24 14-24 14-24-14zm68 0 24 14-24 14-24-14zm68 0 24 14-24 14-24-14z" fill="#e8879e" stroke="#193e43" stroke-width="4"/>
+      <path d="M35 105h220v151H35z" fill="#326f73" stroke="#193e43" stroke-width="8"/>
+      <path d="M145 111l32 32-32 32-32-32zm-65 0 32 32-32 32-32-32zm130 0 32 32-32 32-32-32zm-65 64 32 32-32 32-32-32zm-65 0 32 32-32 32-32-32zm130 0 32 32-32 32-32-32z" fill="#ebd2a9" stroke="#193e43" stroke-width="4"/>
+      <path d="M285 225h207v42H285z" fill="#956346" stroke="#193e43" stroke-width="7"/>
+      <path d="M318 225q3-92 67-92t67 92z" fill="#bd7956" stroke="#193e43" stroke-width="7"/>
+      <ellipse cx="385" cy="134" rx="67" ry="17" fill="#e4b77e" stroke="#193e43" stroke-width="6"/>
+      <path d="M337 136q48 20 96 0m-87 14q39 17 78 0m-66 16q27 13 54 0" fill="none" stroke="#f3d9a8" stroke-width="4"/>
+      <path d="M303 197q34-37 70-18l24 16q14 11 1 24l-10 10q-12 9-27-1l-28-19q-12-8-24 3z" fill="#c88c65" stroke="#193e43" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M303 195q-10-15 4-23 13-7 21 9l8 13m-16-16q-3-17 11-19 14-1 16 17m-4 7q2-16 16-14 14 2 10 18" fill="#d9a17c" stroke="#193e43" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M377 187l46-81" stroke="#244d59" stroke-width="9" stroke-linecap="round"/>
+      <path d="M420 108l11-25 8 30z" fill="#e5a84e" stroke="#193e43" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M281 272h227" stroke="#193e43" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="heritage-horizons" viewBox="0 0 520 280">
+      <path d="M0 0h520v280H0z" fill="#f4c2b9"/>
+      <circle cx="388" cy="73" r="44" fill="#f0c66f" stroke="#193e43" stroke-width="6"/>
+      <path d="M0 179 86 90l49 58 78-96 81 108 64-77 79 82 49-58 34 43v130H0z" fill="#679f9c" stroke="#193e43" stroke-width="7" stroke-linejoin="round"/>
+      <path d="m177 52 36 49-34-10-31 19zm171 39 30 39-30-10-24 12z" fill="#f8efdc" stroke="#193e43" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M0 205q112-68 223-9t188 2q66-50 109-7v89H0z" fill="#cf866f" stroke="#193e43" stroke-width="7"/>
+      <path d="M0 230q112-44 236 11t284-4v43H0z" fill="#df9a8a" stroke="#193e43" stroke-width="6"/>
+      <path d="M0 253q124-36 250 10t270-5v22H0z" fill="#58aaa6" stroke="#193e43" stroke-width="6"/>
+      <path d="M64 237q18-37 36-72m-36 72q-31-23-37-47m37 47q24-34 51-45m-51 45q-9-46-7-78" fill="none" stroke="#193e43" stroke-width="8" stroke-linecap="round"/>
+      <path d="M100 166q-19-19-37 0 19 13 37 0zm-36 0q16-22 0-36-16 18 0 36zm0 0q-27-4-34 18 21 4 34-18zm0 0q23-13 17-36-19 15-17 36z" fill="#5b8955" stroke="#193e43" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M281 206q39-29 75 0m-54-10 13-13m34 15 15-11m-110 54q40-13 74-1m83-25 39-10m-29 21 45-7" fill="none" stroke="#f6d5bd" stroke-width="5" stroke-linecap="round"/>
+      <path d="M126 54l5 12 13 1-10 8 3 12-11-7-11 7 3-12-10-8 13-1zM290 53l5 12 13 1-10 8 3 12-11-7-11 7 3-12-10-8 13-1z" fill="#fff3db" stroke="#193e43" stroke-width="4" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+  <div class="topbar" aria-label="À propos du site">
+    <strong>✦ À propos ✦</strong>
+    <span>Guide interactif pour découvrir l’histoire, l’art et les régions du Maroc avant la Coupe du monde 2030.</span>
+    <span class="developer-credit">Créé par Yasmine Amsalli et Randy Konzi</span>
+  </div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#accueil" aria-label="Maroc, terre de rencontres — accueil">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>Maroc, terre de rencontres<small>Histoire · Art · Patrimoine</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#histoire">Histoire</a>
+        <a href="#patrimoine">Patrimoine</a>
+        <a href="#regions">Destinations</a>
+        <a href="gastronomie.html">Gastronomie</a>
+        <a href="football.html">Football</a>
+        <a href="a-propos.html">À propos</a>
+        <a class="nav-cta" href="#visiter">Préparer ma visite&nbsp; ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="wrap hero-content">
+        <div class="eyebrow">Bienvenue au Maroc</div>
+        <h1>Un pays.<br><em>Mille histoires.</em></h1>
+        <p class="hero-copy">Des médinas animées aux sommets de l’Atlas, laissez-vous guider à travers un patrimoine vivant, des gestes d’artisans et des rencontres inoubliables.</p>
+        <div class="buttons">
+          <a class="button button-primary" href="#patrimoine">Explorer le Maroc <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="#histoire">Notre histoire</a>
+        </div>
+      </div>
+      <div class="hero-note">Marrakech · Maroc</div>
+    </section>
+
+    <section class="intro">
+      <div class="wrap intro-grid">
+        <div>
+          <div class="eyebrow">Au carrefour des cultures</div>
+          <h2>Une histoire qui se raconte à chaque détour.</h2>
+          <p class="intro-copy">Depuis des siècles, le Maroc est un lieu de passage et de partage entre l’Afrique, l’Europe et le monde arabe. Des dynasties impériales aux savoir-faire transmis de génération en génération, son histoire se découvre dans ses villes, ses paysages et l’hospitalité de ses habitants.</p>
+          <a class="text-link" href="#regions">Parcourir les régions <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="intro-stat" aria-label="Quelques repères">
+          <div class="stat"><strong>12</strong><span>siècles d’histoire<br>dynastique</span></div>
+          <div class="stat"><strong>9</strong><span>sites inscrits au<br>patrimoine mondial UNESCO</span></div>
+          <div class="stat"><strong>4</strong><span>villes impériales<br>à découvrir</span></div>
+          <div class="stat"><strong>2</strong><span>rivages, entre Atlantique<br>et Méditerranée</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="history-section" id="histoire">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><div class="eyebrow">Le Maroc à travers le temps</div><h2>Une histoire en cases fortes.</h2></div>
+          <p>Des premiers humains aux grands rendez-vous d’aujourd’hui, quelques dates pour feuilleter l’histoire du pays.</p>
+        </div>
+        <p class="history-intro">Cette frise donne des repères : l’histoire du Maroc est faite de cultures, de dynasties et de régions aux trajectoires multiples.</p>
+        <ol class="history-timeline">
+          <li class="timeline-item">
+            <article><span class="timeline-date">≈ 300 000 av. J.-C.</span><h3>Les premiers temps</h3><p>Les découvertes de Jebel Irhoud témoignent d’une présence humaine très ancienne sur le territoire marocain.</p></article>
+          </li>
+          <li class="timeline-item">
+            <article><span class="timeline-date">Antiquité</span><h3>Carrefour méditerranéen</h3><p>Royaumes maurétaniens, échanges maritimes et présence romaine marquent notamment le site de Volubilis.</p></article>
+          </li>
+          <li class="timeline-item">
+            <article><span class="timeline-date">VIIIe–IXe siècle</span><h3>Les Idrissides</h3><p>La dynastie idrisside s’établit dans le nord du Maroc ; Fès devient un centre politique et spirituel majeur.</p></article>
+          </li>
+          <li class="timeline-item">
+            <article><span class="timeline-date">XIe siècle</span><h3>Les Almoravides</h3><p>Ils fondent Marrakech vers 1070 et bâtissent un vaste royaume reliant le Maghreb à al-Andalus.</p></article>
+          </li>
+          <li class="timeline-item">
+            <article><span class="timeline-date">XIIe–XIIIe siècle</span><h3>L’âge almohade</h3><p>Un empire puissant s’étend des deux rives du détroit. Mosquées et monuments transforment Marrakech, Rabat et Tinmel.</p></article>
+          </li>
+          <li class="timeline-item">
+            <article><span class="timeline-date">XIIIe–XVe siècle</span><h3>Les Mérinides</h3><p>Fès rayonne comme capitale savante et artisanale ; médersas et monuments enrichissent ses médinas.</p></article>
+          </li>
+          <li class="timeline-item">
+            <article><span class="timeline-date">XVIe siècle</span><h3>Les Saadiens</h3><p>Marrakech connaît un nouvel essor. En 1578, la bataille des Trois Rois se déroule près de Ksar el-Kébir.</p></article>
+          </li>
+          <li class="timeline-item">
+            <article><span class="timeline-date">Depuis 1666</span><h3>La dynastie alaouite</h3><p>La dynastie régnante s’affirme sous Moulay Rachid ; Moulay Ismaïl fait de Meknès une capitale impériale.</p></article>
+          </li>
+          <li class="timeline-item">
+            <article><span class="timeline-date">1912–1956</span><h3>Protectorats et indépendance</h3><p>Après les protectorats français et espagnol, le Maroc recouvre son indépendance en 1956.</p></article>
+          </li>
+          <li class="timeline-item">
+            <article><span class="timeline-date">2011</span><h3>Un Maroc en mouvement</h3><p>Une nouvelle Constitution est adoptée, dans une période de réformes et d’évolutions institutionnelles.</p></article>
+          </li>
+          <li class="timeline-item">
+            <article><span class="timeline-date">2030</span><h3>Un rendez-vous mondial</h3><p>Le Maroc accueillera la Coupe du monde de football avec l’Espagne et le Portugal.</p></article>
+          </li>
+        </ol>
+        <p class="history-sources">Pour aller plus loin : <a href="https://www.britannica.com/place/Morocco/History" target="_blank" rel="noopener noreferrer">Britannica — histoire du Maroc</a> · <a href="https://whc.unesco.org/en/list/836/" target="_blank" rel="noopener noreferrer">UNESCO — Volubilis</a> · <a href="https://whc.unesco.org/en/list/170/" target="_blank" rel="noopener noreferrer">UNESCO — médina de Fès</a>.</p>
+      </div>
+    </section>
+
+    <section class="discover" id="patrimoine">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><div class="eyebrow">À découvrir</div><h2>Le Maroc, dans toute sa richesse.</h2></div>
+          <p>Un héritage vivant, façonné par des cultures et des paysages qui se rencontrent.</p>
+        </div>
+        <div class="heritage-tabs" role="tablist" aria-label="Explorer le patrimoine marocain">
+          <button class="heritage-tab" id="heritage-tab-medina" type="button" role="tab" aria-controls="heritage-panel" aria-selected="true" tabindex="0" data-heritage="medina"><span>01</span>Médinas vivantes</button>
+          <button class="heritage-tab" id="heritage-tab-craft" type="button" role="tab" aria-controls="heritage-panel" aria-selected="false" tabindex="-1" data-heritage="craft"><span>02</span>L’art des mains</button>
+          <button class="heritage-tab" id="heritage-tab-horizons" type="button" role="tab" aria-controls="heritage-panel" aria-selected="false" tabindex="-1" data-heritage="horizons"><span>03</span>Horizons contrastés</button>
+        </div>
+        <article class="heritage-panel" id="heritage-panel" role="tabpanel" aria-labelledby="heritage-tab-medina" aria-live="polite">
+          <div class="heritage-visual">
+            <img class="heritage-photo" id="heritage-photo" src="food-photos/heritage-medina.jpg" alt="Médina de Meknès et architecture traditionnelle">
+          </div>
+          <div class="heritage-copy">
+            <span class="heritage-kicker"></span>
+            <h3 class="heritage-title"></h3>
+            <p class="heritage-description"></p>
+            <a class="heritage-link" href="#regions">Explorer les régions&nbsp; ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="quote" aria-label="L'esprit du Maroc">
+      <div class="quote-mark" aria-hidden="true">“</div>
+      <blockquote>Au Maroc, l’hospitalité n’est pas une tradition : c’est une façon de vous faire une place.</blockquote>
+      <cite>L’esprit du Maroc</cite>
+    </section>
+
+    <section class="regions" id="regions">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><div class="eyebrow">Choisissez votre voyage</div><h2>Explorez les 12 régions.</h2></div>
+          <p>Cliquez sur un repère de la carte ou choisissez un onglet pour découvrir l’identité de chaque région.</p>
+        </div>
+        <div class="region-explorer">
+          <div class="map-column">
+            <div class="map-caption"><strong>Carte du Maroc</strong><span>12 régions</span></div>
+            <div class="map-visual">
+              <img class="region-map" src="morocco-regions.svg" alt="Carte des douze régions du Maroc, avec une couleur par région">
+            </div>
+            <p class="map-hint">Contours régionaux adaptés de <a href="https://commons.wikimedia.org/wiki/File:Morocco_Regions_2015_numbered.svg" target="_blank" rel="noopener noreferrer">Morocco Regions 2015 numbered.svg, par Xerxes1337</a> (licence <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>). Couleurs modifiées ; cette adaptation est partagée sous la même licence.</p>
+            <figure class="regional-food" aria-live="polite">
+              <p class="food-heading">Une saveur de la région</p>
+              <img class="food-art" id="food-photo" src="food-photos/pastilla.jpg" alt="Pastilla marocaine présentée dans une assiette">
+              <figcaption>
+                <h3 class="food-name"></h3>
+                <p class="food-description"></p>
+                <p class="food-note">Photographie de spécialité régionale</p>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="region-browser">
+            <div class="region-tabs" role="tablist" aria-label="Choisir une région"></div>
+            <div class="region-panel" role="tabpanel" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="visiter">
+      <div class="wrap visit-grid">
+        <div><div class="eyebrow">Cap sur 2030</div><h2>Venez pour le jeu. Restez pour le Maroc.</h2><p>Préparez votre séjour et imaginez votre propre itinéraire.</p></div>
+        <a class="button" href="#regions">Commencer à explorer <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div class="footer-brand">Maroc, terre de rencontres</div>
+      <div class="footer-note">Un voyage au cœur de l’histoire, de l’art et du patrimoine marocains.<br>Photos : <a href="https://commons.wikimedia.org/wiki/File:Classical_Architecture_and_Street_Vendor_-_Medina_(Old_City)_-_Meknes_-_Morocco.jpg" target="_blank" rel="noopener noreferrer">Adam Jones (CC BY-SA 3.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Eyeglass_cases_decorated_with_Moroccan_Zellige_patterns_in_Fes.jpg" target="_blank" rel="noopener noreferrer">AdilElouarti (CC0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Anraz_Ouirgane_Atlas_Mountains_Oct25_A7CR_08751-5_HDR1.jpg" target="_blank" rel="noopener noreferrer">Timothy A. Gonsalves (CC BY-SA 4.0)</a>.<br>Site de découverte indépendant — informations à vérifier avant votre voyage.</div>
+    </div>
+  </footer>
+  <button class="assistant-launcher" id="assistant-toggle" type="button" aria-label="Ouvrir l’assistant du voyage" aria-expanded="false" aria-controls="assistant-panel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6a7.5 7.5 0 1 1 17-3.5Z"/>
+      <path d="M8 11h.01M12 11h.01M16 11h.01"/>
+    </svg>
+  </button>
+  <section class="assistant-panel" id="assistant-panel" role="dialog" aria-labelledby="assistant-title" aria-modal="false" hidden>
+    <div class="assistant-head">
+      <div class="assistant-heading">
+        <span class="assistant-emblem" aria-hidden="true">✳</span>
+        <div><h2 id="assistant-title">Votre guide du Maroc</h2><p>Questions & réponses sur le site</p></div>
+      </div>
+      <button class="assistant-close" id="assistant-close" type="button" aria-label="Fermer l’assistant">×</button>
+    </div>
+    <div class="assistant-messages" id="assistant-messages" role="log" aria-live="polite" aria-relevant="additions">
+      <div class="chat-message chat-assistant">Bonjour ! Je peux vous renseigner sur les régions, les lieux à visiter, le climat, les langues, l’artisanat et la musique. Mes réponses s’appuient uniquement sur les fiches de ce site.</div>
+    </div>
+    <div class="assistant-suggestions" aria-label="Questions suggérées">
+      <button type="button" data-question="Que visiter à Marrakech ?">Visiter Marrakech</button>
+      <button type="button" data-question="Quelles langues parle-t-on à Souss-Massa ?">Langues au Souss</button>
+    </div>
+    <form class="assistant-form" id="assistant-form">
+      <label class="sr-only" for="assistant-input">Votre question</label>
+      <input id="assistant-input" name="question" type="text" placeholder="Posez votre question…" autocomplete="off" required>
+      <button class="assistant-send" type="submit" aria-label="Envoyer la question">↑</button>
+    </form>
+    <p class="assistant-privacy">Réponses locales, sans connexion à un modèle externe.</p>
+  </section>
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector(".nav-links");
+    menuButton.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Fermer le menu" : "Ouvrir le menu");
+    });
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navigation.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Ouvrir le menu");
+      }
+    });
+
+    const regions = [
+      { id: "tanger", name: "Tanger-Tétouan-Al Hoceïma", short: "Tanger-Tétouan", capital: "Chef-lieu : Tanger", population: "3 540 012", gdp: "≈ 10 % du PIB", vibe: "Cosmopolite et maritime, entre Rif, détroit et villes portuaires.", visit: "Médina de Tétouan, Cap Spartel, Chefchaouen, parc national de Talassemtane et plages d’Al Hoceïma.", climate: "Méditerranéen sur la côte, plus humide dans le Rif ; étés chauds et hivers doux à frais.", languages: "Darija du Nord et variétés amazighes rifaines (tarifit) ; espagnol présent dans certains parcours historiques et touristiques.", accent: "Darija du Nord aux sonorités et au lexique régionaux ; influences rifaines et, localement, espagnoles.", architecture: "Médinas andalouses, maisons blanches du Rif, héritage espagnol et architecture portuaire.", craft: "Tissage rifain, poterie, broderie tétouanaise et objets en bois.", music: "Aïta jebliya, musique jabalia, répertoires andalous et gnaoua à Tanger." },
+      { id: "oriental", name: "L’Oriental", short: "L’Oriental", capital: "Chef-lieu : Oujda", population: "2 302 182", gdp: "≈ 5 % du PIB", vibe: "Une région de frontières, de hauts plateaux, de plages et de traditions vivaces.", visit: "Médina d’Oujda, lagune de Marchica à Nador, plage de Saïdia et oasis de Figuig.", climate: "Méditerranéen au nord-est, continental dans les hauts plateaux et saharien vers Figuig ; forte amplitude saisonnière.", languages: "Darija de l’Oriental et tarifit dans plusieurs zones du Rif oriental ; amazighe (tamazight) vers le sud.", accent: "Parlers de l’Est avec variantes urbaines, rifaines et oasiennes ; les frontières linguistiques changent d’une province à l’autre.", architecture: "Médinas de l’Est, kasbahs et ksour en terre crue dans les oasis, architecture balnéaire sur la côte.", craft: "Tapis et tissages des hauts plateaux, vannerie et artisanat oasien.", music: "Reggada, raï oriental et chants ruraux ahidous selon les provinces." },
+      { id: "fes", name: "Fès-Meknès", short: "Fès-Meknès", capital: "Chef-lieu : Fès", population: "4 216 957", gdp: "≈ 8 % du PIB", vibe: "Un cœur historique et agricole, savant, artisanal et profondément lié à ses médinas.", visit: "Médina de Fès el-Bali, médina de Meknès, ruines de Volubilis, Moulay Idriss Zerhoun et cèdres du Moyen Atlas.", climate: "Méditerranéen à continental : étés chauds et secs en plaine, hivers plus froids et neige possibles en altitude.", languages: "Darija de Fès et de Meknès ; tamazight du Moyen Atlas dans les zones amazighophones.", accent: "Darija citadine de Fès réputée pour ses tournures anciennes ; variations entre villes impériales, campagnes et montagne.", architecture: "Médinas, médersas, riads, portes monumentales mérinides et sites romains de Volubilis.", craft: "Céramique et zellige de Fès, travail du cuir, broderie et dinanderie.", music: "Musique arabo-andalouse, chants soufis et répertoires amazighs du Moyen Atlas." },
+      { id: "rabat", name: "Rabat-Salé-Kénitra", short: "Rabat-Salé-Kénitra", capital: "Chef-lieu : Rabat", population: "4 552 585", gdp: "≈ 16 % du PIB", vibe: "Élégante et institutionnelle, avec un littoral atlantique et de vastes plaines agricoles.", visit: "Kasbah des Oudayas, Tour Hassan, nécropole du Chellah, médina de Salé et forêt de la Maâmora.", climate: "Océanique sur le littoral, plus chaud et continental à l’intérieur ; hivers doux et étés tempérés par la brise.", languages: "Darija urbaine et rurale ; amazighe présent dans certaines communautés et zones de l’arrière-pays.", accent: "Parler urbain de la capitale, mêlé aux influences des migrations internes ; variantes rurales dans le Gharb et le Zaër.", architecture: "Kasbahs, médinas, monuments almohades, villas Art déco et urbanisme moderne de la capitale.", craft: "Tapis de Rabat, broderie, vannerie et céramique de Salé.", music: "Aïta du Gharb, musique andalouse, Issawa et répertoires gnaoua." },
+      { id: "beni", name: "Béni Mellal-Khénifra", short: "Béni Mellal-Khénifra", capital: "Chef-lieu : Béni Mellal", population: "2 512 375", gdp: "≈ 5 % du PIB", vibe: "Montagnarde et agricole, ponctuée de sources, de lacs et de villages amazighs.", visit: "Cascades d’Ouzoud, lac Bin el Ouidane, sources d’Aïn Asserdoun et paysages du Moyen Atlas.", climate: "Contrastes d’altitude : étés chauds dans les plaines, hivers froids et enneigés dans le Moyen Atlas.", languages: "Tamazight du Moyen Atlas (dont le tamazight central) et darija ; usages variables selon les localités.", accent: "Darija de plaine et parlers amazighs montagnards ; l’accent varie fortement entre villes, vallées et villages.", architecture: "Villages de montagne, greniers collectifs, kasbahs et constructions en terre ou en pierre.", craft: "Tapis amazighs, tissage de laine, poterie et travail du bois.", music: "Ahidous du Moyen Atlas, chants amazighs et aïta des plaines." },
+      { id: "casa", name: "Casablanca-Settat", short: "Casablanca-Settat", capital: "Chef-lieu : Casablanca", population: "6 826 773", gdp: "≈ 32 % du PIB", vibe: "La région la plus urbaine et économique du pays, avec aussi des plages et des campagnes.", visit: "Mosquée Hassan II, architecture Art déco du centre de Casablanca, El Jadida et sa citerne portugaise, plages d’El Jadida.", climate: "Océanique doux sur la côte ; plus chaud et sec à mesure que l’on gagne les plaines intérieures.", languages: "Darija urbaine très répandue ; amazighe pratiqué dans des communautés issues des migrations et de l’arrière-pays.", accent: "Darija métropolitaine, dynamique et diverse, façonnée par les mobilités de tout le Maroc.", architecture: "Art déco, modernisme, architecture contemporaine, médina historique et fortifications portugaises à El Jadida.", craft: "Broderie, maroquinerie et artisanat des médinas ; tapis et tissage dans les zones rurales.", music: "Chaâbi marocain, aïta de Chaouia-Doukkala, gnaoua et scènes musicales contemporaines." },
+      { id: "marrakech", name: "Marrakech-Safi", short: "Marrakech-Safi", capital: "Chef-lieu : Marrakech", population: "4 504 767", gdp: "≈ 9 % du PIB", vibe: "Théâtrale et accueillante : médina animée, littoral atlantique et reliefs de l’Atlas.", visit: "Place Jemaa el-Fna, palais Bahia, médina de Marrakech, port d’Essaouira, Safi et vallées du Haut Atlas.", climate: "Méditerranéen semi-aride en plaine : étés très chauds, hivers doux ; plus frais en altitude et tempéré sur la côte.", languages: "Darija et amazighe du Haut Atlas (tachelhit dans plusieurs zones) ; français fréquent dans le secteur touristique.", accent: "Darija marrakchie reconnaissable par ses tournures locales ; parlers amazighs et accents côtiers dans les provinces.", architecture: "Architecture almohade et saadienne, riads, jardins, kasbahs en terre et médina fortifiée d’Essaouira.", craft: "Zellige, travail du cuir, tapis du Haut Atlas, thuya et céramique de Safi.", music: "Gnaoua à Essaouira, dakka marrakchia, aïta et ahwach amazigh." },
+      { id: "draa", name: "Drâa-Tafilalet", short: "Drâa-Tafilalet", capital: "Chef-lieu : Errachidia", population: "1 627 269", gdp: "≈ 3 % du PIB", vibe: "Oasienne et saharienne, avec des kasbahs, des palmeraies et des routes caravanières.", visit: "Vallée du Drâa, ksar d’Aït-ben-Haddou, gorges du Todgha et du Dadès, oasis de Tafilalet et dunes de Merzouga.", climate: "Continental aride à saharien : étés brûlants, nuits fraîches dans le désert et hivers froids en altitude.", languages: "Darija, tamazight du Moyen Atlas et tachelhit selon les vallées et les communautés.", accent: "Grande diversité de parlers oasiens et amazighs ; les accents changent entre Tafilalet, Drâa et les vallées présahariennes.", architecture: "Kasbahs et ksour en pisé, greniers fortifiés, maisons d’oasis et villages en pierre de montagne.", craft: "Tapis, poterie, vannerie de palmier, bijoux et travail du cuir.", music: "Ahwach, chants amazighs, traditions gnaoua et musiques sahariennes." },
+      { id: "souss", name: "Souss-Massa", short: "Souss-Massa", capital: "Chef-lieu : Agadir", population: "2 657 906", gdp: "≈ 7 % du PIB", vibe: "Ensoleillée et commerçante, entre plages, arganeraies, montagnes et grands marchés.", visit: "Plage et kasbah d’Agadir, parc national de Souss-Massa, Taroudant, Tafraoute et vallée du Paradis.", climate: "Doux et ensoleillé sur la côte, semi-aride dans les plaines ; plus frais en montagne et très sec vers l’intérieur.", languages: "Tachelhit très présent, avec darija dans les villes et comme langue véhiculaire ; français fréquent dans les services.", accent: "Darija du Souss et tachelhit varient entre côte, plaine et Anti-Atlas ; plusieurs communautés sont plurilingues.", architecture: "Kasbahs, agadirs (greniers collectifs), maisons en pisé et architecture côtière moderne d’Agadir.", craft: "Argan et produits dérivés, bijoux en argent, tapis, poterie et objets en bois.", music: "Ahwach et tachelhit chanté, musique amazighe moderne et aïta dans les plaines." },
+      { id: "guelmim", name: "Guelmim-Oued Noun", short: "Guelmim-Oued Noun", capital: "Chef-lieu : Guelmim", population: "414 489", gdp: "≈ 1 % du PIB", vibe: "Présaharienne et nomade, carrefour historique des pistes entre oasis et Atlantique.", visit: "Marché aux dromadaires de Guelmim, oasis de Tighmert, plage de Legzira et falaises de Sidi Ifni.", climate: "Aride à présaharien ; chaleur sèche à l’intérieur, adoucie par les alizés sur le littoral.", languages: "Hassaniya et darija, ainsi que tachelhit selon les communautés et localités.", accent: "Parlers hassanis au sud et variétés de darija ou de tachelhit ailleurs ; les usages sont plurilingues.", architecture: "Ksour et kasbahs de terre, maisons d’oasis, architecture coloniale espagnole à Sidi Ifni.", craft: "Maroquinerie, bijoux en argent, tissage et artisanat lié aux cultures nomades.", music: "Hassani, ahwach et répertoires amazighs et sahariens." },
+      { id: "laayoune", name: "Laâyoune-Sakia El Hamra", short: "Laâyoune-Sakia El Hamra", capital: "Chef-lieu : Laâyoune", population: "340 748", gdp: "≈ 2 % du PIB", vibe: "Saharienne et océanique, marquée par les grands espaces, la pêche et les cultures nomades.", visit: "Plage de Foum El Oued, lagune de Khnifiss, oasis et itinéraires d’observation du désert.", climate: "Désertique côtier : très sec, ensoleillé, avec des températures tempérées par les alizés et le courant marin.", languages: "Hassaniya et arabe marocain ; amazighe et français présents selon les familles et les contextes.", accent: "Hassaniya avec des variations locales et des contacts avec la darija ; éviter de réduire la région à un seul parler.", architecture: "Habitat saharien, tentes et formes nomades, constructions contemporaines adaptées au climat aride.", craft: "Tissage de la tente, maroquinerie, bijoux en argent et objets décoratifs sahariens.", music: "Musique hassanie, chants poétiques et traditions de la tidinit et de l’ardîn." },
+      { id: "dakhla", name: "Dakhla-Oued Ed-Dahab", short: "Dakhla-Oued Ed-Dahab", capital: "Chef-lieu : Dakhla", population: "114 021", gdp: "≈ 1 % du PIB", vibe: "Lagon, désert et grand large : une destination paisible tournée vers la mer et le plein air.", visit: "Lagon de Dakhla, sports nautiques, baie de Cintra, sorties en mer et découverte du désert.", climate: "Désertique côtier, très sec et venteux ; températures modérées par l’Atlantique presque toute l’année.", languages: "Hassaniya et darija ; français et espagnol peuvent être entendus dans les échanges touristiques.", accent: "Hassaniya saharien et darija coexistent ; les usages reflètent une région aux influences et mobilités diverses.", architecture: "Architecture côtière contemporaine, habitat saharien et formes nomades adaptées au vent et à la chaleur.", craft: "Tissage, maroquinerie, bijoux et artisanat saharien.", music: "Hassaniya, chants sahariens et répertoires gnaoua transmis dans les communautés locales." }
+    ];
+
+    const musicSearchTerms = {
+      tanger: "Jebli music Morocco",
+      oriental: "Reggada music Morocco",
+      fes: "Andalusian music Fes Morocco",
+      rabat: "Aita music Morocco",
+      beni: "Ahidous Middle Atlas Morocco",
+      casa: "Chaabi music Morocco",
+      marrakech: "Dakka Marrakchia Morocco",
+      draa: "Ahwach Morocco",
+      souss: "Ahwach Souss Morocco",
+      guelmim: "Hassani music Guelmim Morocco",
+      laayoune: "Hassani music Laayoune Morocco",
+      dakhla: "Hassani music Dakhla Morocco"
+    };
+
+    const regionMapStyles = {
+      tanger: { color: "#EFA6BA", x: 72, y: 5.5 },
+      oriental: { color: "#62BDB6", x: 89.5, y: 16 },
+      fes: { color: "#D58DAA", x: 76.3, y: 13.8 },
+      rabat: { color: "#77C9C6", x: 68.1, y: 13.25 },
+      beni: { color: "#F0B0C0", x: 67.9, y: 22.9 },
+      casa: { color: "#3FA6A5", x: 60.5, y: 19.8 },
+      marrakech: { color: "#E87B9C", x: 56, y: 29 },
+      draa: { color: "#8FD5CB", x: 75.7, y: 29.5 },
+      souss: { color: "#C77598", x: 55.6, y: 40.75 },
+      guelmim: { color: "#58B3B0", x: 47, y: 50.2 },
+      laayoune: { color: "#DA91AA", x: 34.4, y: 62.4 },
+      dakhla: { color: "#42A0A3", x: 16.8, y: 85 }
+    };
+    const regionalCuisine = {
+      tanger: { dish: "Pastilla du Nord", description: "Une tourte feuilletée aux notes sucrées-salées, servie dans les grandes occasions.", art: "pastilla" },
+      oriental: { dish: "Karane d’Oujda", description: "Un flan salé de farine de pois chiches, souvent dégusté chaud avec du cumin.", art: "karane" },
+      fes: { dish: "Pastilla fassie", description: "La pastilla au poulet et aux amandes est l’une des recettes emblématiques des tables fassies.", art: "pastilla" },
+      rabat: { dish: "Tajine marocain", description: "Un plat mijoté qui se décline au fil des saisons, des marchés et des maisons.", art: "tajine" },
+      beni: { dish: "Couscous aux légumes", description: "Un plat de partage généreux, accompagné de légumes et de pois chiches.", art: "couscous" },
+      casa: { dish: "Sardines grillées", description: "Une spécialité populaire des villes côtières, à savourer avec du citron et des épices.", art: "sardines" },
+      marrakech: { dish: "Tanjia marrakchia", description: "Une viande confite lentement dans une urne en terre, spécialité de Marrakech.", art: "tanjia" },
+      draa: { dish: "Couscous du terroir", description: "Une assiette conviviale, souvent préparée avec les produits des oasis et des vallées.", art: "couscous" },
+      souss: { dish: "Tajine du Souss", description: "Des ingrédients de saison et des saveurs généreuses, à découvrir dans les marchés et les villages.", art: "tajine" },
+      guelmim: { dish: "Thé à la menthe", description: "Un rituel d’accueil et de partage, profondément présent dans les régions du Sud.", art: "tea" },
+      laayoune: { dish: "Harira", description: "Une soupe réconfortante à base de tomates et de légumineuses, appréciée dans tout le pays.", art: "harira" },
+      dakhla: { dish: "Poisson grillé", description: "Poissons et produits de la mer, à l’honneur sur le littoral et autour du lagon.", art: "sardines" }
+    };
+    const mapVisual = document.querySelector(".map-visual");
+    const tabList = document.querySelector(".region-tabs");
+    const regionPanel = document.querySelector(".region-panel");
+    const foodPhoto = document.querySelector("#food-photo");
+    const foodName = document.querySelector(".food-name");
+    const foodDescription = document.querySelector(".food-description");
+    const mapMarkers = [];
+    const detailFields = [
+      ["Ambiance", "vibe"],
+      ["À voir / à faire", "visit"],
+      ["Microclimat", "climate"],
+      ["Langues & dialectes", "languages"],
+      ["Accents", "accent"],
+      ["Architecture", "architecture"],
+      ["Artisanat", "craft"],
+      ["Musique", "music"]
+    ];
+    let selectedRegionId = "tanger";
+
+    function selectRegion(id) {
+      const region = regions.find((item) => item.id === id);
+      if (!region) return;
+      selectedRegionId = id;
+      regionPanel.style.setProperty("--region-color", regionMapStyles[id].color);
+      const cuisine = regionalCuisine[id];
+      foodPhoto.src = `food-photos/${cuisine.art}.jpg`;
+      foodPhoto.alt = `${cuisine.dish}, spécialité présentée pour la région ${region.name}`;
+      foodName.textContent = cuisine.dish;
+      foodDescription.textContent = cuisine.description;
+      tabList.querySelectorAll(".region-tab").forEach((tab) => {
+        const selected = tab.dataset.region === id;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      mapMarkers.forEach((marker) => {
+        const selected = marker.dataset.region === id;
+        marker.classList.toggle("active", selected);
+        marker.setAttribute("aria-pressed", String(selected));
+      });
+      regionPanel.setAttribute("aria-label", `Informations sur la région ${region.name}`);
+      regionPanel.setAttribute("aria-labelledby", `tab-${region.id}`);
+      regionPanel.innerHTML = `
+        <div class="region-kicker">Région ${String(regions.indexOf(region) + 1).padStart(2, "0")} / 12</div>
+        <h3>${region.name}</h3>
+        <p class="region-capital">${region.capital}</p>
+        <div class="region-metrics">
+          <div class="metric"><span>Population recensée</span><strong>${region.population}</strong></div>
+          <div class="metric"><span>Part estimée du PIB (2022)</span><strong>${region.gdp}</strong></div>
+        </div>
+        <div class="region-details">${detailFields.map(([label, key]) => `<section class="detail"><h4>${label}</h4><p>${region[key]}</p></section>`).join("")}</div>
+        <section class="region-music" aria-label="Écouter la musique de ${region.name}">
+          <h4>La musique de la région</h4>
+          <p>${region.music}</p>
+          <a href="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=audio&amp;search=${encodeURIComponent(musicSearchTerms[region.id])}" target="_blank" rel="noopener noreferrer">Rechercher des extraits audio ↗</a>
+          <small>Recherche sur Wikimedia Commons ; les extraits s’ouvrent sur leur page d’origine.</small>
+        </section>
+        <p class="data-note">Population : RGPH 2014, HCP. PIB : part indicative arrondie, comptes régionaux 2022 (HCP) ; les valeurs varient selon l’année et la méthode. Les descriptions linguistiques, climatiques et culturelles sont générales : chaque région est diverse. Sources : <a href="https://www.hcp.ma/" target="_blank" rel="noopener noreferrer">Haut-Commissariat au Plan</a> · <a href="https://www.unesco.org/fr" target="_blank" rel="noopener noreferrer">UNESCO</a>.</p>`;
+    }
+
+    regions.forEach((region, index) => {
+      const style = regionMapStyles[region.id];
+      const marker = document.createElement("button");
+      marker.className = "map-marker";
+      marker.type = "button";
+      marker.dataset.region = region.id;
+      marker.style.setProperty("--map-x", `${style.x}%`);
+      marker.style.setProperty("--map-y", `${style.y}%`);
+      marker.style.setProperty("--region-color", style.color);
+      marker.setAttribute("aria-label", `Découvrir ${region.name}`);
+      marker.textContent = String(index + 1);
+      marker.addEventListener("click", () => selectRegion(region.id));
+      mapVisual.append(marker);
+      mapMarkers.push(marker);
+
+      const tab = document.createElement("button");
+      tab.className = "region-tab";
+      tab.type = "button";
+      tab.id = `tab-${region.id}`;
+      tab.dataset.region = region.id;
+      tab.style.setProperty("--region-color", style.color);
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", "region-panel");
+      tab.setAttribute("aria-selected", "false");
+      tab.tabIndex = -1;
+      tab.innerHTML = `<span>${String(index + 1).padStart(2, "0")}</span>${region.short}`;
+      tab.addEventListener("click", () => selectRegion(region.id));
+      tab.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        const direction = event.key === "ArrowRight" ? 1 : -1;
+        const nextIndex = (index + direction + regions.length) % regions.length;
+        const nextTab = tabList.querySelector(`[data-region="${regions[nextIndex].id}"]`);
+        selectRegion(regions[nextIndex].id);
+        nextTab.focus();
+      });
+      tabList.append(tab);
+    });
+    regionPanel.id = "region-panel";
+    selectRegion("tanger");
+
+    const heritageTabs = Array.from(document.querySelectorAll(".heritage-tab"));
+    const heritagePanel = document.querySelector("#heritage-panel");
+    const heritagePhoto = document.querySelector("#heritage-photo");
+    const heritageKicker = document.querySelector(".heritage-kicker");
+    const heritageTitle = document.querySelector(".heritage-title");
+    const heritageDescription = document.querySelector(".heritage-description");
+    const heritageContent = {
+      medina: { kicker: "01 — Les villes", title: "Médinas vivantes", description: "Ruelles, patios, portes sculptées et souks : les médinas racontent l’histoire au rythme de la vie quotidienne.", image: "heritage-medina.jpg", alt: "Rue et architecture de la médina de Meknès" },
+      craft: { kicker: "02 — Les savoir-faire", title: "L’art des mains", description: "Zellige, poterie, tissage et cuir : des gestes précis transmis et réinventés par les artisans.", image: "heritage-craft.jpg", alt: "Objets contemporains décorés de motifs zellige à Fès" },
+      horizons: { kicker: "03 — Les paysages", title: "Horizons contrastés", description: "Des sommets de l’Atlas aux oasis, des plages atlantiques aux dunes du Sahara, les paysages changent à chaque étape.", image: "heritage-horizons.jpg", alt: "Village et oliveraies dans les contreforts du Haut Atlas occidental" }
+    };
+
+    function selectHeritage(id) {
+      const content = heritageContent[id];
+      if (!content) return;
+      heritageTabs.forEach((tab) => {
+        const selected = tab.dataset.heritage === id;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      heritagePanel.setAttribute("aria-labelledby", `heritage-tab-${id}`);
+      heritagePhoto.src = `food-photos/${content.image}`;
+      heritagePhoto.alt = content.alt;
+      heritageKicker.textContent = content.kicker;
+      heritageTitle.textContent = content.title;
+      heritageDescription.textContent = content.description;
+    }
+
+    heritageTabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => selectHeritage(tab.dataset.heritage));
+      tab.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        const step = event.key === "ArrowRight" ? 1 : -1;
+        const nextTab = heritageTabs[(index + step + heritageTabs.length) % heritageTabs.length];
+        selectHeritage(nextTab.dataset.heritage);
+        nextTab.focus();
+      });
+    });
+    selectHeritage("medina");
+
+    const assistantToggle = document.querySelector("#assistant-toggle");
+    const assistantPanel = document.querySelector("#assistant-panel");
+    const assistantClose = document.querySelector("#assistant-close");
+    const assistantForm = document.querySelector("#assistant-form");
+    const assistantInput = document.querySelector("#assistant-input");
+    const assistantMessages = document.querySelector("#assistant-messages");
+    const regionAliases = {
+      tanger: ["tanger", "tetouan", "rif", "chefchaouen", "al hoceima"],
+      oriental: ["oujda", "nador", "saidia", "figuig", "marchica"],
+      fes: ["fes", "meknes", "volubilis", "moulay idriss"],
+      rabat: ["rabat", "sale", "kenitra", "maamora", "zaer"],
+      beni: ["beni mellal", "khenifra", "ouzoud", "bin el ouidane"],
+      casa: ["casablanca", "el jadida", "chaouia", "doukkala"],
+      marrakech: ["marrakech", "essaouira", "safi", "haut atlas"],
+      draa: ["errachidia", "merzouga", "dades", "todgha", "tafilalet", "ait ben haddou"],
+      souss: ["agadir", "taroudant", "tafraoute", "souss", "anti atlas"],
+      guelmim: ["guelmim", "sidi ifni", "legzira", "tighmert"],
+      laayoune: ["laayoune", "foum el oued", "khnifiss"],
+      dakhla: ["dakhla", "cintra", "lagon de dakhla"]
+    };
+    const assistantFields = [
+      { key: "population", match: /population|habitant|demograph|recensement/ },
+      { key: "gdp", match: /\bpib\b|economie|economique/ },
+      { key: "climate", match: /climat|meteo|temperature|saison|temps qu il fait|chaud|froid|pluie|ensoleill|vent/ },
+      { key: "languages", match: /langue|dialecte|parler|darija|amazigh|tachelhit|hassaniya/ },
+      { key: "accent", match: /accent/ },
+      { key: "architecture", match: /architecture|architectural|batiment|riad|kasbah|ksar/ },
+      { key: "craft", match: /artisan|specialite|savoir faire|artisanat/ },
+      { key: "music", match: /musique|chanson|chant|concert|rythme/ },
+      { key: "visit", match: /visiter|visite|voir|faire|activite|tourisme|decouvrir|lieu|plage|monument/ },
+      { key: "vibe", match: /ambiance|vibe|atmosphere|style de vie/ }
+    ];
+
+    function normalizeAssistantText(text) {
+      return text.toLocaleLowerCase("fr")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[’']/g, " ")
+        .replace(/[^a-z0-9\s-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function findAssistantRegion(question) {
+      return regions.find((region) => regionAliases[region.id].some((alias) => question.includes(normalizeAssistantText(alias)))) || null;
+    }
+
+    function createAssistantAnswer(rawQuestion) {
+      const question = normalizeAssistantText(rawQuestion);
+      if (/^(bonjour|salut|salam|hello|bonsoir)\b/.test(question)) {
+        return "Bonjour ! Choisissez une région ou demandez-moi des idées de visite, le climat, les langues, l’artisanat ou la musique.";
+      }
+      if (/combien de regions|quelles regions|liste des regions|toutes les regions/.test(question)) {
+        return `Le site présente 12 régions : ${regions.map((region) => region.name).join(", ")}.`;
+      }
+      if (/histoire|dynastie|carrefour des cultures/.test(question)) {
+        return "La frise retrace plusieurs repères : les Idrissides aux VIIIe–IXe siècles, Marrakech fondée vers 1070 par les Almoravides, les dynasties almohade, mérinide, saadienne et alaouite, puis l’indépendance en 1956. Chaque région porte aussi ses propres histoires et savoir-faire.";
+      }
+      if (/patrimoine|unesco|site mondial/.test(question)) {
+        return "La page présente le patrimoine vivant du Maroc et mentionne 9 sites inscrits au patrimoine mondial de l’UNESCO. Consultez les fiches régionales pour découvrir médinas, kasbahs, monuments et paysages.";
+      }
+      if (/artisan|zellige|tapis|cuir|bois sculpte/.test(question) && !findAssistantRegion(question)) {
+        return "Le site met en avant des savoir-faire comme le zellige, les tapis, le cuir et le bois sculpté. Les spécialités varient d’une région à l’autre : demandez-moi par exemple l’artisanat de Fès ou du Souss.";
+      }
+      if (/fifa|2030|coupe du monde/.test(question)) {
+        return "Le site vous invite à profiter de votre séjour au Maroc à l’occasion de la Coupe du monde 2030 et à découvrir les régions au-delà des matchs.";
+      }
+      if (!findAssistantRegion(question) && /langue|dialecte|accent|musique|climat|meteo|artisan|artisanat/.test(question)) {
+        return "Ces traditions et ces parlers varient selon les régions. Choisissez une région sur la carte ou nommez une ville pour une réponse fondée sur sa fiche.";
+      }
+
+      const region = findAssistantRegion(question) || regions.find((item) => item.id === selectedRegionId);
+      if (!region) return "Je ne trouve pas cette information dans les fiches du site. Indiquez une région (ou une ville) et un sujet : visites, climat, langues, artisanat ou musique.";
+
+      const field = assistantFields.find((item) => item.match.test(question));
+      if (!field) {
+        return `${region.name} — ${region.capital}. ${region.vibe} À découvrir : ${region.visit}`;
+      }
+      if (field.key === "population") return `${region.name} : ${region.population} habitants recensés au RGPH 2014 (HCP).`;
+      if (field.key === "gdp") return `${region.name} : ${region.gdp}, part indicative et arrondie du PIB national en 2022.`;
+      const labels = {
+        climate: "Microclimat",
+        languages: "Langues et dialectes",
+        accent: "Accents",
+        architecture: "Architecture",
+        craft: "Artisanat",
+        music: "Musique",
+        visit: "À voir et à faire",
+        vibe: "Ambiance"
+      };
+      return `${labels[field.key]} — ${region.name} : ${region[field.key]}`;
+    }
+
+    function addAssistantMessage(text, author) {
+      const message = document.createElement("div");
+      message.className = `chat-message chat-${author}`;
+      message.textContent = text;
+      assistantMessages.append(message);
+      assistantMessages.scrollTop = assistantMessages.scrollHeight;
+    }
+
+    function askLocalAssistant(question) {
+      const text = question.trim();
+      if (!text) return;
+      addAssistantMessage(text, "user");
+      addAssistantMessage(createAssistantAnswer(text), "assistant");
+      assistantInput.value = "";
+      assistantInput.focus();
+    }
+
+    assistantToggle.addEventListener("click", () => {
+      const isOpening = assistantPanel.hidden;
+      assistantPanel.hidden = !isOpening;
+      assistantToggle.setAttribute("aria-expanded", String(isOpening));
+      assistantToggle.setAttribute("aria-label", isOpening ? "Fermer l’assistant du voyage" : "Ouvrir l’assistant du voyage");
+      if (isOpening) assistantInput.focus();
+    });
+    assistantClose.addEventListener("click", () => {
+      assistantPanel.hidden = true;
+      assistantToggle.setAttribute("aria-expanded", "false");
+      assistantToggle.setAttribute("aria-label", "Ouvrir l’assistant du voyage");
+      assistantToggle.focus();
+    });
+    assistantForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      askLocalAssistant(assistantInput.value);
+    });
+    document.querySelectorAll(".assistant-suggestions [data-question]").forEach((suggestion) => {
+      suggestion.addEventListener("click", () => askLocalAssistant(suggestion.dataset.question));
+    });
+    assistantPanel.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") assistantClose.click();
+    });
+  </script>
+</body>
+</html>

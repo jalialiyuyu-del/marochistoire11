@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24251f">
+  <meta name="description" content="Explorez la gastronomie marocaine : choisissez une région sur la carte et découvrez ses saveurs et ses traditions.">
+  <title>Musée gourmand du Maroc — Gastronomie des régions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #74765e;
+      --green-dark: #24251f;
+      --pink: #b69a66;
+      --cream: #eeeae1;
+      --ink: #272820;
+      --muted: #77786f;
+      --display: "Cormorant Garamond", Georgia, serif;
+      --sans: "Manrope", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--cream); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar { padding: 10px 20px; color: #fff; background: var(--green-dark); font-size: 11px; font-weight: 700; text-align: center; }
+    header { color: white; background: var(--green-dark); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 17px; font-weight: 800; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid #9edbd3; border-radius: 50%; color: #9edbd3; }
+    .nav a:last-child { padding: 10px 15px; border: 1px solid rgba(255,255,255,.55); border-radius: 30px; font-size: 12px; }
+    .page-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .page-links a { color: #e8e4da; transition: color .2s; }
+    .page-links a:hover, .page-links a[aria-current="page"] { color: #f0c66f; }
+    .intro { padding: 46px 0 52px; background: #e8f7f5; }
+    .intro-grid { display: grid; grid-template-columns: 1fr .85fr; align-items: center; gap: 44px; }
+    .eyebrow { color: var(--pink); font: 400 17px var(--display); letter-spacing: .08em; text-transform: uppercase; }
+    h1 { margin: 12px 0; color: var(--green-dark); font: 400 clamp(44px, 7vw, 72px)/.98 var(--display); }
+    .intro p { max-width: 580px; margin: 0; color: #564953; font-size: 15px; font-weight: 700; line-height: 1.8; }
+    .culture-image { display: block; width: 100%; max-height: 255px; border: 3px solid var(--green-dark); border-radius: 18px; object-fit: cover; box-shadow: 6px 6px 0 #e7a5b8; }
+    .explore { padding: 58px 0 82px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    h2 { margin: 8px 0 0; color: var(--green-dark); font: 400 clamp(34px, 5vw, 48px)/1 var(--display); }
+    .section-heading p { max-width: 370px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .explorer { display: grid; grid-template-columns: minmax(270px, .75fr) minmax(0, 1.25fr); gap: 34px; align-items: start; }
+    .map-card { padding: 20px; border: 3px solid var(--green-dark); border-radius: 20px; color: #fff; background: linear-gradient(155deg, #347f7a, #193e43 78%); box-shadow: 6px 6px 0 var(--pink); }
+    .map-caption { display: flex; justify-content: space-between; color: #9edbd3; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .map-visual { position: relative; margin: 15px auto 0; max-width: 390px; }
+    .region-map { display: block; width: 100%; height: auto; }
+    .map-marker { position: absolute; left: var(--x); top: var(--y); width: 30px; height: 30px; display: grid; place-items: center; padding: 0; transform: translate(-50%, -50%); border: 2px solid white; border-radius: 50%; color: var(--green-dark); background: var(--color); box-shadow: 1px 2px 4px #102e32; font-size: 11px; font-weight: 800; cursor: pointer; transition: transform .18s, box-shadow .18s; }
+    .map-marker:hover, .map-marker:focus-visible, .map-marker[aria-pressed="true"] { z-index: 1; transform: translate(-50%, -50%) scale(1.2); box-shadow: 0 0 0 3px #fff, 0 4px 10px #102e32; }
+    .map-marker:focus-visible, .region-choice:focus-visible { outline: 3px solid #f3c66e; outline-offset: 3px; }
+    .map-help { margin: 10px 0 0; color: #e6eaeb; font-size: 10px; line-height: 1.6; }
+    .map-help a { text-decoration: underline; text-underline-offset: 2px; }
+    .region-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+    .region-choice { min-height: 48px; padding: 8px; border: 1px solid rgba(255,255,255,.35); border-radius: 10px; color: #fff; background: rgba(255,255,255,.08); font-size: 10px; font-weight: 700; cursor: pointer; }
+    .region-choice:hover, .region-choice[aria-pressed="true"] { color: var(--green-dark); background: var(--color); }
+    .region-panel { overflow: hidden; border: 2px solid var(--green-dark); border-radius: 20px; background: white; box-shadow: 5px 5px 0 #83cfc6; }
+    .food-image-wrap { padding: 16px 16px 0; background: #e8f7f5; }
+    .food-art { display: block; width: 100%; height: auto; min-height: 190px; border: 2px solid var(--green-dark); border-radius: 14px; background: #fff1f5; }
+    .food-copy { padding: 24px 28px 28px; }
+    .region-kicker { color: var(--pink); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .food-copy h3 { margin: 8px 0 3px; color: var(--green-dark); font: 400 clamp(30px, 4vw, 42px)/1 var(--display); }
+    .food-region { margin: 0 0 18px; color: var(--muted); font-size: 12px; }
+    .food-copy h4 { margin: 18px 0 6px; color: var(--pink); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+    .food-copy p { margin: 0; color: #564953; font-size: 14px; font-weight: 700; line-height: 1.8; }
+    .culture-note { margin-top: 18px !important; padding: 15px; border-left: 4px solid #78c9c2; background: #e9f4f1; }
+    footer { padding: 24px 0; color: #ead9e0; background: var(--green-dark); }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; font-size: 10px; line-height: 1.7; }
+    .footer-row a { color: #f5cad7; text-decoration: underline; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .assistant-launcher { position: fixed; z-index: 20; right: 24px; bottom: 22px; width: 58px; height: 58px; display: grid; place-items: center; border: 2px solid var(--green-dark); border-radius: 50%; color: var(--green-dark); background: #f0c5d2; box-shadow: 0 6px 24px rgba(56,36,49,.28); cursor: pointer; transition: transform .2s, box-shadow .2s; }
+    .assistant-launcher:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(56,36,49,.34); }
+    .assistant-launcher svg { width: 25px; height: 25px; }
+    .assistant-panel { position: fixed; z-index: 21; right: 24px; bottom: 94px; width: min(380px, calc(100vw - 32px)); height: min(560px, calc(100vh - 112px)); display: flex; flex-direction: column; overflow: hidden; border: 3px solid var(--green-dark); border-radius: 20px; background: #fffafb; box-shadow: 5px 5px 0 var(--pink); }
+    .assistant-panel[hidden] { display: none; }
+    .assistant-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 17px 18px; color: white; background: var(--green); }
+    .assistant-heading { display: flex; align-items: center; gap: 11px; }
+    .assistant-emblem { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid rgba(231,185,201,.7); border-radius: 50%; color: #9edbd3; font-size: 17px; }
+    .assistant-head h2 { margin: 0; color: white; font: 400 22px var(--display); }
+    .assistant-head p { margin: 4px 0 0; color: rgba(255,255,255,.82); font-size: 10px; }
+    .assistant-close { width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.5); border-radius: 8px; color: white; background: transparent; font-size: 21px; cursor: pointer; }
+    .assistant-close:focus-visible, .assistant-launcher:focus-visible, .assistant-suggestions button:focus-visible, .assistant-send:focus-visible { outline: 3px solid #f3c66e; outline-offset: 3px; }
+    .assistant-messages { flex: 1; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; padding: 16px; }
+    .chat-message { max-width: 90%; padding: 11px 13px; font-size: 12px; line-height: 1.65; white-space: pre-line; }
+    .chat-assistant { align-self: flex-start; border: 1px solid #ead8df; border-radius: 12px 12px 12px 2px; color: #4b3b44; background: white; }
+    .chat-user { align-self: flex-end; border-radius: 12px 12px 2px 12px; color: white; background: var(--green); }
+    .assistant-suggestions { display: flex; gap: 7px; overflow-x: auto; padding: 0 14px 12px; }
+    .assistant-suggestions button { flex: 0 0 auto; padding: 7px 10px; border: 1px solid #e4bdca; border-radius: 8px; color: var(--green); background: #faf0f3; font-size: 10px; cursor: pointer; }
+    .assistant-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid #eadce1; background: white; }
+    .assistant-form input { min-width: 0; flex: 1; height: 42px; padding: 0 12px; border: 1px solid #e4d3da; border-radius: 9px; color: var(--ink); background: #fffafb; font: 12px var(--sans); }
+    .assistant-form input:focus { outline: 2px solid #9edbd3; outline-offset: 1px; }
+    .assistant-send { width: 44px; height: 42px; border: 0; border-radius: 9px; color: white; background: var(--pink); font-size: 18px; cursor: pointer; }
+    .assistant-privacy { margin: 0; padding: 0 14px 10px; color: #786b73; background: white; font-size: 9px; text-align: center; }
+    html { scroll-behavior: smooth; }
+    body { color: #e7e2d5; background: #11120f; }
+    .topbar { color: #d7c69f; background: #171814; font: 500 11px var(--sans); letter-spacing: .18em; text-transform: uppercase; }
+    header { position: relative; z-index: 2; background: #24251f; box-shadow: 0 1px 0 rgba(182,154,102,.45); }
+    .nav { min-height: 82px; }
+    .brand { font-family: var(--sans); font-size: 14px; font-weight: 600; letter-spacing: .04em; }
+    .brand-mark { border-color: var(--pink); color: var(--pink); }
+    .nav a:last-child { border-color: rgba(182,154,102,.6); border-radius: 2px; color: #e8e0cf; transition: color .2s, background .2s; }
+    .nav a:last-child:hover { color: #171814; background: var(--pink); }
+    .intro { position: relative; overflow: hidden; padding: 82px 0 94px; color: #f2eee4; background: radial-gradient(ellipse at 76% 34%, rgba(183,153,95,.2), transparent 36%), linear-gradient(125deg, #191a16 10%, #292a23 62%, #353126); }
+    .intro::before { position: absolute; top: -90px; right: 14%; width: 380px; height: 560px; background: linear-gradient(180deg, rgba(247,220,165,.13), transparent); content: ""; filter: blur(35px); transform: rotate(17deg); pointer-events: none; }
+    .intro::after { position: absolute; inset: auto 0 0; height: 8px; background: linear-gradient(90deg, transparent, #9b8051, transparent); content: ""; }
+    .intro-grid { position: relative; z-index: 1; grid-template-columns: .82fr 1.18fr; gap: 70px; }
+    .intro .eyebrow { color: #c8b17f; font: 600 11px var(--sans); letter-spacing: .22em; }
+    h1 { max-width: 540px; margin: 22px 0 18px; color: #f4eddd; font: 500 clamp(54px, 7vw, 82px)/.92 var(--display); letter-spacing: -.035em; text-shadow: none; }
+    .intro p { color: #c8c4b8; font-size: 14px; font-weight: 400; line-height: 1.9; }
+    .culture-image { max-height: 390px; border: 10px solid #38362e; border-radius: 2px; outline: 1px solid rgba(202,177,127,.65); outline-offset: -5px; object-fit: cover; box-shadow: 20px 28px 55px rgba(0,0,0,.48); transform: perspective(1200px) rotateY(-7deg) rotateX(2deg); transition: transform .5s, box-shadow .5s; }
+    .culture-image:hover { box-shadow: 25px 35px 70px rgba(0,0,0,.6); transform: perspective(1200px) rotateY(-2deg) rotateX(0) translateY(-5px); }
+    .explore { position: relative; overflow: hidden; padding: 78px 0 100px; color: #e7e2d5; background: radial-gradient(ellipse at 50% 0, rgba(116,103,74,.24), transparent 44%), linear-gradient(180deg, #24231f, #131411 78%, #1c1c18); }
+    .explore::before { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 0 8%, rgba(196,166,108,.035) 8.1% 8.2%, transparent 8.3% 91.7%, rgba(196,166,108,.035) 91.8% 91.9%, transparent 92%), linear-gradient(180deg, transparent 0 83%, rgba(0,0,0,.2)); content: ""; pointer-events: none; }
+    .section-heading { align-items: end; margin-bottom: 40px; }
+    .section-heading .eyebrow { color: #c8b17f; font: 700 10px var(--sans); letter-spacing: .2em; }
+    h2 { color: #f0eadc; font: 500 clamp(37px, 5vw, 54px)/.98 var(--display); letter-spacing: -.02em; }
+    .section-heading p { max-width: 380px; color: #b7b2a7; font-size: 12px; line-height: 1.8; }
+    .explorer { position: relative; grid-template-columns: minmax(265px, .72fr) minmax(0, 1.28fr); gap: 42px; align-items: stretch; perspective: 1800px; }
+    .map-card { position: relative; align-self: center; padding: 22px; border: 1px solid rgba(201,173,116,.55); border-radius: 3px; color: #eee9dc; background: linear-gradient(145deg, rgba(47,48,42,.98), rgba(22,23,20,.98)); box-shadow: 0 18px 35px rgba(0,0,0,.42), inset 0 1px rgba(255,255,255,.08), 0 0 25px rgba(181,149,91,.08); transform: perspective(1200px) rotateY(5deg) rotateX(1deg); transform-style: preserve-3d; transition: transform .4s, box-shadow .4s; }
+    .map-card::after { position: absolute; right: 6%; bottom: -13px; left: 6%; height: 14px; border: 1px solid rgba(201,173,116,.32); background: linear-gradient(180deg, #34332c, #191a16); content: ""; transform: rotateX(-35deg); transform-origin: top; }
+    .map-card:hover { box-shadow: 0 28px 48px rgba(0,0,0,.5), inset 0 1px rgba(255,255,255,.1), 0 0 34px rgba(181,149,91,.12); }
+    .map-caption { color: #c8b17f; font-size: 9px; letter-spacing: .17em; }
+    .map-visual { filter: grayscale(.52) sepia(.25) saturate(.82) drop-shadow(0 12px 15px rgba(0,0,0,.42)); transform: translateZ(24px); }
+    .map-marker { border: 1px solid #eee2c3; color: #25251f; background: #c8b17f; box-shadow: 0 3px 8px rgba(0,0,0,.55); transition: transform .2s, box-shadow .2s, filter .2s; }
+    .map-marker:hover, .map-marker:focus-visible, .map-marker[aria-pressed="true"] { box-shadow: 0 0 0 2px #c8b17f, 0 7px 12px rgba(0,0,0,.55); filter: brightness(1.1); }
+    .map-marker:focus-visible, .region-choice:focus-visible { outline: 2px solid #d5bd85; outline-offset: 3px; }
+    .map-help { color: #c4c0b5; font-size: 10px; }
+    .region-choices { gap: 7px; }
+    .region-choice { min-height: 43px; padding: 7px; border: 1px solid rgba(220,210,187,.2); border-radius: 2px; color: #ddd8cb; background: rgba(255,255,255,.035); font-size: 9px; transition: border-color .2s, color .2s, background .2s, box-shadow .2s; }
+    .region-choice:hover, .region-choice[aria-pressed="true"] { border-color: #d3bb86; color: #24251f; background: #c8b17f; box-shadow: 0 5px 12px rgba(0,0,0,.32); }
+    .region-panel { overflow: hidden; border: 1px solid rgba(201,173,116,.58); border-radius: 3px; background: #1c1d19; box-shadow: 0 22px 42px rgba(0,0,0,.42), 0 0 30px rgba(181,149,91,.07); transform-style: preserve-3d; transition: transform .4s, box-shadow .4s; }
+    .region-panel:hover { box-shadow: 0 30px 56px rgba(0,0,0,.52), 0 0 38px rgba(181,149,91,.12); transform: perspective(1500px) rotateY(-1deg) translateY(-3px); }
+    .food-image-wrap { position: relative; padding: 30px 30px 26px; background: radial-gradient(ellipse at 50% 22%, #6a624d 0, #30312b 42%, #191a17 100%); perspective: 1200px; }
+    .food-image-wrap::after { position: absolute; right: 14%; bottom: 9px; left: 14%; height: 14px; border-radius: 50%; background: rgba(0,0,0,.48); content: ""; filter: blur(10px); }
+    .food-exhibit { position: relative; z-index: 1; display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; perspective: 1400px; text-align: left; transform: perspective(1400px) rotateX(var(--tilt-x, 1deg)) rotateY(var(--tilt-y, -2deg)); transition: transform .25s; }
+    .food-exhibit:hover, .food-exhibit:focus-visible { transform: perspective(1400px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-4px); }
+    .food-exhibit:focus-visible, .exhibit-nav button:focus-visible { outline: 2px solid #a68b57; outline-offset: 5px; }
+    .exhibit-flipper { position: relative; display: block; width: 100%; min-height: 390px; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.7,.15,1); }
+    .food-exhibit[aria-pressed="true"] .exhibit-flipper { transform: rotateY(180deg); }
+    .exhibit-front, .exhibit-back { position: absolute; inset: 0; display: grid; align-items: center; overflow: hidden; border: 8px solid #443f32; border-radius: 2px; outline: 1px solid rgba(211,188,135,.7); outline-offset: -5px; box-shadow: 0 17px 30px rgba(0,0,0,.46), inset 0 0 0 1px rgba(255,255,255,.13); backface-visibility: hidden; }
+    .exhibit-front { background: #ded8c8; transform: translateZ(12px); }
+    .exhibit-front::after { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.17), transparent 28%, transparent 68%, rgba(255,255,255,.08)); content: ""; pointer-events: none; }
+    .food-photo { display: block; width: 100%; height: 100%; min-height: 374px; object-fit: cover; filter: saturate(.88) contrast(1.04); transition: transform .65s, filter .65s; }
+    .food-photo[hidden], .food-art[hidden] { display: none; }
+    .food-exhibit:hover .food-photo { filter: saturate(1) contrast(1.07); transform: scale(1.035); }
+    .food-art { width: 100%; min-height: 374px; border: 0; border-radius: 0; background: #eee9dc; }
+    .exhibit-hint { position: absolute; z-index: 1; right: 13px; bottom: 13px; padding: 9px 13px; border: 1px solid rgba(240,233,218,.65); border-radius: 1px; color: #f4ecda; background: rgba(30,30,26,.78); font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; backdrop-filter: blur(8px); }
+    .exhibit-back { align-content: center; padding: 40px; color: #e8e1d1; background: radial-gradient(ellipse at 50% 20%, #414238, #24251f 70%); transform: rotateY(180deg) translateZ(12px); }
+    .exhibit-back::before { position: absolute; inset: 12px; border: 1px solid rgba(198,176,129,.45); content: ""; pointer-events: none; }
+    .exhibit-back strong { position: relative; z-index: 1; color: #d5bd85; font: 500 32px var(--display); }
+    .exhibit-back span { position: relative; z-index: 1; margin-top: 12px; color: #d1cec4; font-size: 13px; font-weight: 400; line-height: 1.85; }
+    .food-copy { padding: 28px 34px 34px; background: linear-gradient(140deg, #24251f, #191a17); }
+    .region-kicker { color: #c8b17f; font-size: 9px; letter-spacing: .18em; }
+    .food-copy h3 { margin: 8px 0 2px; color: #f0eadc; font: 500 clamp(34px, 4vw, 48px)/.98 var(--display); }
+    .food-region { margin-bottom: 20px; color: #aaa69b; font-size: 11px; letter-spacing: .05em; }
+    .food-copy h4 { margin: 20px 0 7px; color: #c8b17f; font-size: 9px; letter-spacing: .15em; }
+    .food-copy p { color: #cfcbc0; font-size: 12px; font-weight: 400; line-height: 1.9; }
+    .culture-note { border-left: 2px solid #a28a5a; background: #2b2c26; }
+    .exhibit-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 24px; }
+    .exhibit-nav button { min-height: 40px; padding: 9px 13px; border: 1px solid #8e7647; border-radius: 2px; color: #54482f; background: transparent; font-size: 9px; font-weight: 600; letter-spacing: .08em; cursor: pointer; transition: color .2s, background .2s, transform .2s; }
+    .exhibit-nav button:last-child { color: #f1ecdf; background: #2a2b25; }
+    .exhibit-nav button:hover { color: #24251f; background: #c8b17f; transform: translateY(-2px); }
+    footer { border-top: 1px solid rgba(198,176,129,.35); background: #24251f; }
+    .footer-row { color: #c8c4b8; }
+    .footer-row a, .photo-credits a { color: #d5bd85; }
+    .photo-credits { padding: 0 0 22px; color: #c8c4b8; font-size: 10px; line-height: 1.8; }
+    .photo-credits summary { width: fit-content; color: #d5bd85; cursor: pointer; }
+    .photo-credits p { margin: 8px 0 0; }
+    .assistant-launcher { border-color: #24251f; color: #24251f; background: #c8b17f; }
+    .assistant-panel { border-color: #b69a66; border-radius: 3px; color: #e6e1d5; background: #20211d; box-shadow: 0 20px 50px rgba(0,0,0,.58); }
+    .assistant-head, .chat-user { background: #42443a; }
+    .assistant-messages, .assistant-form, .assistant-privacy { color: #ded8cb; background: #20211d; }
+    .chat-assistant { border-color: #49483f; color: #e2ddd1; background: #30312b; }
+    .assistant-form { border-color: #49483f; }
+    .assistant-form input { border-color: #615b4b; color: #eee9dc; background: #2d2e28; }
+    .assistant-privacy { color: #aaa69b; }
+    .assistant-send { background: #8d7447; }
+    .assistant-suggestions button { border-color: #d7cba9; border-radius: 2px; color: #5b523e; background: #f0ede4; }
+    .assistant-close:focus-visible, .assistant-launcher:focus-visible, .assistant-suggestions button:focus-visible, .assistant-send:focus-visible { outline-color: #c8b17f; }
+    @media (max-width: 760px) {
+      .intro { padding: 58px 0 66px; }
+      .intro-grid, .explorer { grid-template-columns: 1fr; }
+      .intro-grid { gap: 36px; }
+      .culture-image { max-height: 300px; transform: none; }
+      .culture-image:hover { transform: translateY(-3px); }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 14px; }
+      .map-card { max-width: 460px; margin-inline: auto; }
+      .region-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .exhibit-flipper { min-height: 300px; }
+      .food-photo, .food-art { min-height: 284px; }
+      .food-image-wrap { padding: 18px 18px 20px; }
+      .food-copy { padding: 24px 22px 26px; }
+      .footer-row { flex-direction: column; }
+      .page-links { justify-content: flex-end; gap: 8px 12px; font-size: 9px; }
+      .assistant-launcher { right: 14px; bottom: 14px; width: 54px; height: 54px; }
+      .assistant-panel { right: 14px; bottom: 78px; width: calc(100vw - 28px); height: min(560px, calc(100vh - 94px)); }
+    }
+    @media (max-width: 760px) {
+      .intro-grid, .explorer { grid-template-columns: 1fr; }
+      .intro-grid { gap: 24px; }
+      .culture-image { max-height: 220px; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 12px; }
+      .map-card { max-width: 460px; margin-inline: auto; }
+      .region-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-row { flex-direction: column; }
+      .assistant-launcher { right: 14px; bottom: 14px; width: 54px; height: 54px; }
+      .assistant-panel { right: 14px; bottom: 78px; width: calc(100vw - 28px); height: min(560px, calc(100vh - 94px)); }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">Musée gourmand du Maroc · Collection permanente des cuisines régionales</div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span>Maroc, terre de rencontres</a>
+      <nav class="page-links" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="gastronomie.html" aria-current="page">Gastronomie</a>
+        <a href="football.html">Football</a>
+        <a href="a-propos.html">À propos</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="wrap intro-grid">
+        <div>
+          <div class="eyebrow">Visite immersive · Maroc</div>
+          <h1>Entrez dans le musée des saveurs.</h1>
+          <p>Parcourez une galerie inspirée des expositions immersives. Choisissez une région sur la table interactive, approchez-vous des pièces et ouvrez leurs cartels pour découvrir les histoires culinaires du Maroc.</p>
+        </div>
+        <img class="culture-image" src="food-photos/museum-gallery.jpg" alt="Salle de musée immersive avec vitrines numériques et table interactive en réalité virtuelle">
+      </div>
+    </section>
+    <section class="explore" aria-labelledby="explore-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><div class="eyebrow">Collection permanente</div><h2 id="explore-title">Explorez les salles.</h2></div>
+          <p>La carte devient votre table de visite. Sélectionnez une région, observez sa pièce en vitrine 3D, puis retournez le cartel pour en apprendre davantage.</p>
+        </div>
+        <div class="explorer">
+          <div class="map-card">
+            <div class="map-caption"><span>Plan des régions</span><span>12 salles</span></div>
+            <div class="map-visual">
+              <img class="region-map" src="morocco-regions.svg" alt="Carte des douze régions du Maroc, avec leurs contours et leurs couleurs">
+            </div>
+            <p class="map-help">Sélectionnez une région pour découvrir sa pièce maîtresse.</p>
+            <div class="region-choices" role="group" aria-label="Choisir une région du Maroc"></div>
+          </div>
+          <article class="region-panel" aria-live="polite" aria-atomic="true">
+            <div class="food-image-wrap">
+              <button class="food-exhibit" id="food-exhibit" type="button" aria-pressed="false" aria-label="Retourner le cadre pour découvrir le cartel">
+                <span class="exhibit-flipper">
+                  <span class="exhibit-front">
+                    <img class="food-photo" id="food-photo" alt="" hidden>
+                    <svg class="food-art" viewBox="0 0 520 230" role="img" aria-labelledby="food-title">
+                      <title id="food-title"></title>
+                      <path d="M65 45l7 16 17 3-13 11 3 17-14-9-14 9 3-17-13-11 17-3zM439 48l6 13 14 2-10 9 2 14-12-7-12 7 3-14-11-9 14-2z" fill="#E87B9C" stroke="#193e43" stroke-width="4" stroke-linejoin="round"/>
+                      <circle cx="107" cy="169" r="5" fill="#193e43"/><circle cx="417" cy="153" r="5" fill="#193e43"/><circle cx="390" cy="185" r="4" fill="#bd6684"/>
+                      <use id="food-art-use" href="#food-pastilla" x="0" y="0" width="520" height="230"></use>
+                    </svg>
+                    <span class="exhibit-hint">Ouvrir le cartel · Retourner</span>
+                  </span>
+                  <span class="exhibit-back" aria-hidden="true">
+                    <strong>Le détail de la pièce</strong>
+                    <span id="food-detail"></span>
+                  </span>
+                </span>
+              </button>
+            </div>
+            <div class="food-copy">
+              <div class="region-kicker" id="region-kicker"></div>
+              <h3 id="food-name"></h3>
+              <p class="food-region" id="food-region"></p>
+              <h4>Une spécialité à découvrir</h4>
+              <p id="food-description"></p>
+              <h4>La cuisine et ses traditions</h4>
+              <p class="culture-note" id="culture-description"></p>
+              <nav class="exhibit-nav" aria-label="Naviguer entre les expositions">
+                <button id="previous-exhibit" type="button">← Salle précédente</button>
+                <button id="next-exhibit" type="button">Salle suivante →</button>
+              </nav>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <span>Maroc, terre de rencontres — un site de découverte indépendant.</span>
+      <span>Carte adaptée de <a href="https://commons.wikimedia.org/wiki/File:Morocco_Regions_2015_numbered.svg" target="_blank" rel="noopener noreferrer">Morocco Regions 2015 numbered.svg</a>, Xerxes1337 · CC BY-SA 4.0.</span>
+    </div>
+    <div class="wrap photo-credits">
+      <details>
+        <summary>Crédits des photographies de la collection</summary>
+        <p>Images recadrées pour leur présentation : <a href="https://commons.wikimedia.org/wiki/File:Bisteeya.jpg" target="_blank" rel="noopener noreferrer">Pastilla</a>, Krista · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> ; <a href="https://commons.wikimedia.org/wiki/File:Le_Couscous_marocain.JPG" target="_blank" rel="noopener noreferrer">Couscous</a>, Moncif Ait Ahmed · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> ; <a href="https://commons.wikimedia.org/wiki/File:Moroccan_tagine.jpg" target="_blank" rel="noopener noreferrer">Tajine</a>, Khammal92 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> ; <a href="https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Moroccan_Tanjia_and_Couscous_with_Fried_Fruit.jpg" target="_blank" rel="noopener noreferrer">Tanjia</a>, HaJunkiyada · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> ; <a href="https://commons.wikimedia.org/wiki/File:Grilled_sardines_with_onions.jpg" target="_blank" rel="noopener noreferrer">Sardines</a>, Wimmiden · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> ; <a href="https://commons.wikimedia.org/wiki/File:Mint_Tea_at_Moroccan_Soup_Bar.jpg" target="_blank" rel="noopener noreferrer">Thé à la menthe</a>, Alpha · <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a> ; <a href="https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Harira_soup.jpg" target="_blank" rel="noopener noreferrer">Harira</a>, HaJunkiyada · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> ; <a href="https://commons.wikimedia.org/wiki/File:Oujda.Karane.JPG" target="_blank" rel="noopener noreferrer">Karane d’Oujda</a>, Iznassen · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.</p>
+      </details>
+    </div>
+  </footer>
+  <button class="assistant-launcher" id="assistant-toggle" type="button" aria-label="Ouvrir l’assistant culinaire" aria-expanded="false" aria-controls="assistant-panel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6a7.5 7.5 0 1 1 17-3.5Z"/>
+      <path d="M8 11h.01M12 11h.01M16 11h.01"/>
+    </svg>
+  </button>
+  <section class="assistant-panel" id="assistant-panel" role="dialog" aria-labelledby="assistant-title" aria-modal="false" hidden>
+    <div class="assistant-head">
+      <div class="assistant-heading">
+        <span class="assistant-emblem" aria-hidden="true">✳</span>
+        <div><h2 id="assistant-title">L’assistant gourmand</h2><p>Une question sur les cuisines du Maroc ?</p></div>
+      </div>
+      <button class="assistant-close" id="assistant-close" type="button" aria-label="Fermer l’assistant">×</button>
+    </div>
+    <div class="assistant-messages" id="assistant-messages" role="log" aria-live="polite" aria-relevant="additions">
+      <div class="chat-message chat-assistant">Bonjour ! Je peux vous parler des spécialités, des ingrédients et des traditions culinaires des régions marocaines. Vous pouvez aussi me demander quoi goûter dans une ville.</div>
+    </div>
+    <div class="assistant-suggestions" aria-label="Questions suggérées">
+      <button type="button" data-question="Quelle spécialité goûter à Marrakech ?">Goûter à Marrakech</button>
+      <button type="button" data-question="Quelle est la tradition du thé au Maroc ?">Le thé marocain</button>
+    </div>
+    <form class="assistant-form" id="assistant-form">
+      <label class="sr-only" for="assistant-input">Votre question sur la gastronomie</label>
+      <input id="assistant-input" name="question" type="text" placeholder="Posez votre question…" autocomplete="off" required>
+      <button class="assistant-send" type="submit" aria-label="Envoyer la question">↑</button>
+    </form>
+    <p class="assistant-privacy">Guide local fondé sur les fiches du site ; aucun message n’est envoyé à un service externe.</p>
+  </section>
+  <svg class="sr-only" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="food-plate" x2="0" y2="1"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#d8c8ad"/></linearGradient>
+      <linearGradient id="food-pastry" x2="0" y2="1"><stop stop-color="#ffe4a0"/><stop offset=".55" stop-color="#e5a84e"/><stop offset="1" stop-color="#a85d36"/></linearGradient>
+      <linearGradient id="food-ceramic" x2=".8" y2="1"><stop stop-color="#dc9668"/><stop offset=".55" stop-color="#aa604b"/><stop offset="1" stop-color="#754237"/></linearGradient>
+      <linearGradient id="food-sauce" x2="0" y2="1"><stop stop-color="#e6a14e"/><stop offset="1" stop-color="#a94035"/></linearGradient>
+      <linearGradient id="food-fish" x2="0" y2="1"><stop stop-color="#e3d9bd"/><stop offset=".55" stop-color="#9ab6ae"/><stop offset="1" stop-color="#536c65"/></linearGradient>
+      <linearGradient id="food-tea-glass" x2="0" y2="1"><stop stop-color="#f8d774"/><stop offset=".38" stop-color="#c78737"/><stop offset="1" stop-color="#67482b"/></linearGradient>
+      <symbol id="food-pastilla" viewBox="0 0 520 230">
+        <ellipse cx="260" cy="184" rx="154" ry="25" fill="#8fc8c0" stroke="#193e43" stroke-width="7"/><ellipse cx="260" cy="169" rx="134" ry="37" fill="url(#food-plate)" stroke="#193e43" stroke-width="5"/><ellipse cx="260" cy="151" rx="108" ry="48" fill="#a45b35" stroke="#193e43" stroke-width="7"/><ellipse cx="260" cy="143" rx="101" ry="43" fill="url(#food-pastry)" stroke="#f8d98c" stroke-width="4"/><path d="M171 143q89-49 178 0M182 160q78-41 156 0M202 111l116 67m-116 0 116-67" fill="none" stroke="#fff2ce" stroke-width="4" opacity=".8"/><g fill="#f5e6bf" stroke="#b87b45" stroke-width="2"><ellipse cx="225" cy="144" rx="8" ry="4" transform="rotate(-25 225 144)"/><ellipse cx="288" cy="154" rx="8" ry="4" transform="rotate(28 288 154)"/><ellipse cx="265" cy="126" rx="7" ry="4"/></g>
+      </symbol>
+      <symbol id="food-karane" viewBox="0 0 520 230">
+        <ellipse cx="260" cy="184" rx="150" ry="24" fill="#df9eb0" stroke="#193e43" stroke-width="7"/><ellipse cx="260" cy="169" rx="130" ry="31" fill="url(#food-plate)" stroke="#193e43" stroke-width="5"/><path d="M163 145q6-66 97-66t97 66l-20 26H184z" fill="#d2a24f" stroke="#193e43" stroke-width="7" stroke-linejoin="round"/><ellipse cx="260" cy="145" rx="97" ry="24" fill="#f2d27d" stroke="#a56f3c" stroke-width="4"/><path d="M178 145q82-29 164 0" fill="none" stroke="#fff0c1" stroke-width="5"/><g fill="#4a8d62"><path d="M208 126q8-17 21-4-7 12-21 4zm84 10q8-17 21-4-7 12-21 4z"/></g><g fill="#6d4c32"><circle cx="241" cy="144" r="3"/><circle cx="269" cy="134" r="3"/><circle cx="277" cy="151" r="3"/><circle cx="194" cy="151" r="3"/><circle cx="324" cy="150" r="3"/></g>
+      </symbol>
+      <symbol id="food-tajine" viewBox="0 0 520 230">
+        <ellipse cx="260" cy="186" rx="151" ry="23" fill="#d998a9" stroke="#193e43" stroke-width="7"/><ellipse cx="260" cy="171" rx="130" ry="30" fill="url(#food-plate)" stroke="#193e43" stroke-width="5"/><path d="M161 139q9 64 99 64t99-64z" fill="url(#food-ceramic)" stroke="#193e43" stroke-width="8"/><path d="M174 139l86-91 86 91q-86 31-172 0z" fill="url(#food-ceramic)" stroke="#193e43" stroke-width="8" stroke-linejoin="round"/><ellipse cx="260" cy="139" rx="97" ry="22" fill="url(#food-sauce)" stroke="#6e3d32" stroke-width="4"/><path d="M194 141q29-28 55-5t53-6q20-14 32-3" fill="none" stroke="#f3bd62" stroke-width="7"/><circle cx="220" cy="136" r="12" fill="#669157" stroke="#193e43" stroke-width="3"/><circle cx="296" cy="146" r="12" fill="#759b54" stroke="#193e43" stroke-width="3"/><circle cx="260" cy="48" r="14" fill="#c17d57" stroke="#193e43" stroke-width="6"/>
+      </symbol>
+      <symbol id="food-couscous" viewBox="0 0 520 230">
+        <ellipse cx="260" cy="188" rx="154" ry="24" fill="#df9eb0" stroke="#193e43" stroke-width="7"/><ellipse cx="260" cy="171" rx="132" ry="34" fill="url(#food-plate)" stroke="#193e43" stroke-width="5"/><path d="M151 112q10 87 109 87t109-87z" fill="#e8d2ac" stroke="#193e43" stroke-width="7"/><ellipse cx="260" cy="112" rx="110" ry="46" fill="#d2a14e" stroke="#193e43" stroke-width="6"/><ellipse cx="260" cy="104" rx="89" ry="37" fill="#f3d993" stroke="#a8753c" stroke-width="3"/><path d="M237 111q22-38 45 0l-10 20h-27z" fill="#a24b37" stroke="#65372d" stroke-width="4"/><g fill="#e8c76f"><circle cx="190" cy="104" r="3"/><circle cx="217" cy="110" r="3"/><circle cx="258" cy="82" r="3"/><circle cx="300" cy="108" r="3"/><circle cx="329" cy="111" r="3"/></g><g stroke="#4f875b" stroke-width="4"><path d="M186 92l17-18m84 39 15-19m-4 30 19-24"/></g>
+      </symbol>
+      <symbol id="food-sardines" viewBox="0 0 520 230">
+        <ellipse cx="260" cy="187" rx="156" ry="24" fill="#85c8c0" stroke="#193e43" stroke-width="7"/><ellipse cx="260" cy="170" rx="135" ry="32" fill="url(#food-plate)" stroke="#193e43" stroke-width="5"/><path d="M143 124q44-63 116-8 58 45 122-5-40 73-122 38-79 34-116-25zm238-13 34-32-8 46 20 38-47-21z" fill="url(#food-fish)" stroke="#193e43" stroke-width="7" stroke-linejoin="round"/><path d="M171 126q29-32 75-14m-64 26q34-30 70-12m119-16q-37 25-74 19m58-34q-3 15 2 28" fill="none" stroke="#fff" stroke-width="4"/><circle cx="173" cy="119" r="5" fill="#193e43"/><path d="M199 170l18-6m27 13 19-6m56 2 17-7" stroke="#6e9a60" stroke-width="5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="food-tanjia" viewBox="0 0 520 230">
+        <ellipse cx="260" cy="190" rx="132" ry="21" fill="#8fc8c0" stroke="#193e43" stroke-width="7"/><ellipse cx="260" cy="174" rx="113" ry="29" fill="url(#food-plate)" stroke="#193e43" stroke-width="5"/><path d="M176 76q-8-20 15-24h138q23 4 15 24l-15 103q-7 29-69 29t-69-29z" fill="url(#food-ceramic)" stroke="#193e43" stroke-width="8"/><path d="M188 78q72 15 144 0m-127 36q60 20 120 0m-113 17q54-18 106 0m-98 17q43 16 86 0" fill="none" stroke="#f1c48b" stroke-width="4"/><path d="M233 36q-12-17 1-30m42 30q-12-17 1-30" fill="none" stroke="#fff" stroke-width="5"/>
+      </symbol>
+      <symbol id="food-tea" viewBox="0 0 520 230">
+        <path d="M194 66h132v125q0 12-13 12h-106q-13 0-13-12z" fill="url(#food-tea-glass)" stroke="#193e43" stroke-width="7"/><path d="M325 94h22q34 0 26 38-5 25-48 24" fill="none" stroke="#193e43" stroke-width="8"/><path d="M204 81h112m-112 6h112" stroke="#fff6d8" stroke-width="4"/><path d="M222 124q8-26 31-20-4 22-31 20zm31-9q15-27 37-13-12 22-37 13zm25 17q8-22 26-18-4 19-26 18z" fill="#57865a" stroke="#193e43" stroke-width="4"/><path d="M226 48q-10-14 1-27m40 27q-10-14 1-27m39 27q-10-14 1-27" fill="none" stroke="#fff" stroke-width="5"/><path d="M181 203h175" stroke="#193e43" stroke-width="7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="food-harira" viewBox="0 0 520 230">
+        <ellipse cx="260" cy="188" rx="154" ry="24" fill="#df9eb0" stroke="#193e43" stroke-width="7"/><path d="M148 110q9 84 112 84t112-84z" fill="#e8d1b3" stroke="#193e43" stroke-width="7"/><ellipse cx="260" cy="110" rx="112" ry="46" fill="url(#food-sauce)" stroke="#193e43" stroke-width="7"/><path d="M177 108q39-27 78 0t80 0" fill="none" stroke="#f0be71" stroke-width="7"/><g fill="#e8c879"><circle cx="205" cy="98" r="7"/><circle cx="236" cy="119" r="6"/><circle cx="285" cy="93" r="7"/><circle cx="319" cy="116" r="6"/></g><g fill="#fff1d2"><circle cx="217" cy="111" r="5"/><circle cx="269" cy="101" r="5"/><circle cx="301" cy="123" r="5"/></g><path d="M247 106q17-27 35-1m-28 4 22-2" fill="none" stroke="#4f875b" stroke-width="5"/>
+      </symbol>
+    </defs>
+  </svg>
+  <script>
+    const regions = [
+      { id: "tanger", name: "Tanger-Tétouan-Al Hoceïma", short: "Tanger-Tétouan", x: 72, y: 5.5, color: "#EFA6BA", dish: "Pastilla du Nord", art: "pastilla", description: "Une tourte feuilletée aux notes sucrées-salées, servie dans les grandes occasions.", culture: "Au Nord, les tables mêlent produits de la mer, herbes du Rif et traditions citadines. La pastilla rappelle les échanges anciens entre les cuisines du Maroc et d’Andalousie.", detail: "Observez les couches dorées : le feuilletage croustillant contraste avec une garniture parfumée, dans un équilibre sucré-salé." },
+      { id: "oriental", name: "L’Oriental", short: "L’Oriental", x: 89.5, y: 16, color: "#62BDB6", dish: "Karane d’Oujda", art: "karane", description: "Un flan salé de farine de pois chiches, souvent dégusté chaud avec du cumin.", culture: "Vendu dans les rues d’Oujda, le karane est un en-cas simple et convivial. On le sert souvent dans du pain, relevé de cumin et parfois de harissa.", detail: "La farine de pois chiches donne au karane sa texture de flan ; le cumin apporte sa note chaude au moment de le déguster." },
+      { id: "fes", name: "Fès-Meknès", short: "Fès-Meknès", x: 76.3, y: 13.8, color: "#D58DAA", dish: "Pastilla fassie", art: "pastilla", description: "Au poulet et aux amandes, elle associe le croustillant de la feuille à une garniture parfumée.", culture: "La cuisine fassie est réputée pour ses plats de fête, ses épices et son équilibre entre le sucré et le salé. La pastilla se partage lors des grandes occasions.", detail: "Dans cette version de fête, les amandes et les épices accompagnent le poulet sous une enveloppe de feuilles croustillantes." },
+      { id: "rabat", name: "Rabat-Salé-Kénitra", short: "Rabat-Salé-Kénitra", x: 68.1, y: 13.25, color: "#77C9C6", dish: "Tajine de saison", art: "tajine", description: "Un mijoté qui varie selon les produits du marché, les récoltes et les habitudes de chaque maison.", culture: "Entre littoral et plaines agricoles, la cuisine de la région s’inspire des produits de la mer, des légumes et des récoltes du Gharb. Le tajine est un plat de partage du quotidien.", detail: "Le couvercle conique en terre aide à cuire doucement le plat ; la garniture change avec les récoltes et les marchés." },
+      { id: "beni", name: "Béni Mellal-Khénifra", short: "Béni Mellal-Khénifra", x: 67.9, y: 22.9, color: "#F0B0C0", dish: "Couscous aux légumes", art: "couscous", description: "Une semoule roulée et cuite à la vapeur, accompagnée de légumes et de pois chiches.", culture: "Au pied du Moyen Atlas, les céréales, les légumes et les produits de montagne composent des repas nourrissants. Le couscous rassemble la famille, souvent le vendredi.", detail: "La semoule est roulée puis cuite à la vapeur ; légumes et pois chiches complètent ce plat de partage." },
+      { id: "casa", name: "Casablanca-Settat", short: "Casablanca-Settat", x: 60.5, y: 19.8, color: "#3FA6A5", dish: "Sardines grillées", art: "sardines", description: "Un poisson côtier grillé et assaisonné, souvent servi avec du citron et des épices.", culture: "La côte Atlantique met le poisson à l’honneur. Dans cette région très urbaine, les cuisines de nombreuses régions du Maroc se rencontrent aussi dans les marchés et les restaurants.", detail: "La proximité de l’Atlantique met le poisson à l’honneur ; citron et épices relèvent simplement la grillade." },
+      { id: "marrakech", name: "Marrakech-Safi", short: "Marrakech-Safi", x: 56, y: 29, color: "#E87B9C", dish: "Tanjia marrakchia", art: "tanjia", description: "Une viande confite lentement dans une urne en terre, spécialité associée à Marrakech.", culture: "La tanjia cuit lentement dans les braises du four traditionnel du quartier. À Marrakech, les épices, les marchés et les repas partagés font partie de la vie de la médina.", detail: "La tanjia mijote longuement dans son urne en terre, au rythme lent des braises du four du quartier." },
+      { id: "draa", name: "Drâa-Tafilalet", short: "Drâa-Tafilalet", x: 75.7, y: 29.5, color: "#8FD5CB", dish: "Couscous des oasis", art: "couscous", description: "Une assiette généreuse qui accompagne la semoule de légumes et de produits du terroir.", culture: "Les oasis et les vallées apportent dattes, céréales et fruits. Les recettes varient selon les saisons, les localités et les traditions familiales.", detail: "Les vallées et les oasis offrent céréales et produits de saison ; chaque famille adapte son couscous à la récolte." },
+      { id: "souss", name: "Souss-Massa", short: "Souss-Massa", x: 55.6, y: 40.75, color: "#C77598", dish: "Tajine du Souss", art: "tajine", description: "Un plat mijoté aux produits de saison, parfumé d’épices et parfois d’huile d’argan alimentaire.", culture: "Dans le Souss, les repas s’appuient sur les récoltes, l’huile d’argan et les produits des marchés. Le pain partagé accompagne souvent les plats servis au centre de la table.", detail: "Les produits du marché mijotent avec des épices ; certaines recettes de la région emploient aussi l’huile d’argan alimentaire." },
+      { id: "guelmim", name: "Guelmim-Oued Noun", short: "Guelmim-Oued Noun", x: 47, y: 50.2, color: "#58B3B0", dish: "Thé à la menthe", art: "tea", description: "Un thé préparé et servi avec soin, au cœur d’un rituel d’accueil et de partage.", culture: "Le thé accompagne les rencontres et l’hospitalité dans le Sud. Sa préparation, le service et le temps pris pour le partager comptent autant que la boisson.", detail: "Le geste du service et le temps consacré à partager le thé font partie intégrante de ce rituel d’accueil." },
+      { id: "laayoune", name: "Laâyoune-Sakia El Hamra", short: "Laâyoune-Sakia El Hamra", x: 34.4, y: 62.4, color: "#DA91AA", dish: "Harira", art: "harira", description: "Une soupe réconfortante à base de tomates et de légumineuses, appréciée dans tout le pays.", culture: "Les repas du Sud reflètent des traditions variées, entre littoral et espaces sahariens. La harira est consommée dans tout le Maroc, notamment pour rompre le jeûne pendant le Ramadan.", detail: "Tomates et légumineuses composent cette soupe nourrissante, souvent servie pour rompre le jeûne pendant le Ramadan." },
+      { id: "dakhla", name: "Dakhla-Oued Ed-Dahab", short: "Dakhla-Oued Ed-Dahab", x: 16.8, y: 85, color: "#42A0A3", dish: "Poisson grillé", art: "sardines", description: "Les poissons de l’Atlantique sont préparés simplement, grillés et servis avec des accompagnements frais.", culture: "La pêche et l’Atlantique marquent la cuisine locale. Les recettes et les habitudes varient selon les familles et les communautés de cette région côtière.", detail: "La pêche atlantique inspire des préparations simples : un poisson grillé, accompagné selon les habitudes locales." }
+    ];
+    const map = document.querySelector(".map-visual");
+    const choices = document.querySelector(".region-choices");
+    const markers = [];
+    const buttons = [];
+    const exhibit = document.querySelector("#food-exhibit");
+    const foodPhoto = document.querySelector("#food-photo");
+    const foodArt = document.querySelector(".food-art");
+    const previousExhibit = document.querySelector("#previous-exhibit");
+    const nextExhibit = document.querySelector("#next-exhibit");
+    const dishPhotos = {
+      pastilla: "food-photos/pastilla.jpg",
+      couscous: "food-photos/couscous.jpg",
+      tajine: "food-photos/tajine.jpg",
+      tanjia: "food-photos/tanjia.jpg",
+      karane: "food-photos/karane.jpg",
+      sardines: "food-photos/sardines.jpg",
+      tea: "food-photos/tea.jpg",
+      harira: "food-photos/harira.jpg"
+    };
+    let selectedRegion = regions[0];
+
+    function selectRegion(region) {
+      selectedRegion = region;
+      exhibit.setAttribute("aria-pressed", "false");
+      exhibit.setAttribute("aria-label", `Retourner le cadre de ${region.dish} pour découvrir le cartel`);
+      document.querySelector("#region-kicker").textContent = `Saveurs régionales · ${String(regions.indexOf(region) + 1).padStart(2, "0")} / 12`;
+      document.querySelector("#food-name").textContent = region.dish;
+      document.querySelector("#food-region").textContent = region.name;
+      document.querySelector("#food-description").textContent = region.description;
+      document.querySelector("#culture-description").textContent = region.culture;
+      document.querySelector("#food-detail").textContent = region.detail;
+      document.querySelector("#food-title").textContent = `${region.dish} — représentation culinaire de ${region.name}`;
+      document.querySelector("#food-art-use").setAttribute("href", `#food-${region.art}`);
+      const photo = dishPhotos[region.art];
+      foodPhoto.hidden = !photo;
+      if (photo) foodArt.setAttribute("hidden", "");
+      else foodArt.removeAttribute("hidden");
+      if (photo) {
+        foodPhoto.src = photo;
+        foodPhoto.alt = `Photographie de ${region.dish}, spécialité présentée pour ${region.name}`;
+      }
+      [...markers, ...buttons].forEach((button) => {
+        const selected = button.dataset.region === region.id;
+        button.setAttribute("aria-pressed", String(selected));
+      });
+    }
+
+    regions.forEach((region, index) => {
+      const marker = document.createElement("button");
+      marker.type = "button";
+      marker.className = "map-marker";
+      marker.dataset.region = region.id;
+      marker.style.setProperty("--x", `${region.x}%`);
+      marker.style.setProperty("--y", `${region.y}%`);
+      marker.style.setProperty("--color", region.color);
+      marker.setAttribute("aria-label", `Découvrir la gastronomie de ${region.name}`);
+      marker.setAttribute("aria-pressed", "false");
+      marker.textContent = String(index + 1);
+      marker.addEventListener("click", () => selectRegion(region));
+      map.append(marker);
+      markers.push(marker);
+
+      const choice = document.createElement("button");
+      choice.type = "button";
+      choice.className = "region-choice";
+      choice.dataset.region = region.id;
+      choice.style.setProperty("--color", region.color);
+      choice.setAttribute("aria-pressed", "false");
+      choice.textContent = region.short;
+      choice.addEventListener("click", () => selectRegion(region));
+      choices.append(choice);
+      buttons.push(choice);
+    });
+    selectRegion(regions[0]);
+    exhibit.addEventListener("click", () => {
+      const isFlipped = exhibit.getAttribute("aria-pressed") !== "true";
+      exhibit.setAttribute("aria-pressed", String(isFlipped));
+      exhibit.setAttribute("aria-label", isFlipped
+        ? `Cartel de ${selectedRegion.dish}. Toucher pour revoir la photographie`
+        : `Retourner le cadre de ${selectedRegion.dish} pour découvrir le cartel`);
+    });
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      exhibit.addEventListener("pointermove", (event) => {
+        if (exhibit.getAttribute("aria-pressed") === "true") return;
+        const bounds = exhibit.getBoundingClientRect();
+        const horizontal = (event.clientX - bounds.left) / bounds.width - .5;
+        const vertical = (event.clientY - bounds.top) / bounds.height - .5;
+        exhibit.style.setProperty("--tilt-x", `${-vertical * 7}deg`);
+        exhibit.style.setProperty("--tilt-y", `${horizontal * 8}deg`);
+      });
+      exhibit.addEventListener("pointerleave", () => {
+        exhibit.style.removeProperty("--tilt-x");
+        exhibit.style.removeProperty("--tilt-y");
+      });
+    }
+    previousExhibit.addEventListener("click", () => {
+      const index = regions.indexOf(selectedRegion);
+      selectRegion(regions[(index - 1 + regions.length) % regions.length]);
+    });
+    nextExhibit.addEventListener("click", () => {
+      const index = regions.indexOf(selectedRegion);
+      selectRegion(regions[(index + 1) % regions.length]);
+    });
+
+    const regionAliases = {
+      tanger: ["tanger", "tetouan", "chefchaouen", "al hoceima", "rif"],
+      oriental: ["oujda", "nador", "saidia", "figuig", "oriental"],
+      fes: ["fes", "meknes", "volubilis"],
+      rabat: ["rabat", "sale", "kenitra"],
+      beni: ["beni mellal", "khenifra", "ouzoud", "moyen atlas"],
+      casa: ["casablanca", "el jadida", "settat"],
+      marrakech: ["marrakech", "essaouira", "safi"],
+      draa: ["errachidia", "merzouga", "dades", "tafilalet", "draa"],
+      souss: ["agadir", "taroudant", "tafraoute", "souss"],
+      guelmim: ["guelmim", "sidi ifni", "oued noun"],
+      laayoune: ["laayoune", "laayoune-sakia el hamra"],
+      dakhla: ["dakhla", "oued ed-dahab"]
+    };
+    const assistantToggle = document.querySelector("#assistant-toggle");
+    const assistantPanel = document.querySelector("#assistant-panel");
+    const assistantClose = document.querySelector("#assistant-close");
+    const assistantForm = document.querySelector("#assistant-form");
+    const assistantInput = document.querySelector("#assistant-input");
+    const assistantMessages = document.querySelector("#assistant-messages");
+
+    function normalizeQuestion(text) {
+      return text.toLocaleLowerCase("fr")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[’']/g, " ")
+        .replace(/[^a-z0-9\s-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function findQuestionRegion(question) {
+      return regions.find((region) => regionAliases[region.id]
+        .some((alias) => question.includes(normalizeQuestion(alias)))) || null;
+    }
+
+    function answerQuestion(rawQuestion) {
+      const question = normalizeQuestion(rawQuestion);
+      if (/^(bonjour|salut|salam|hello|bonsoir)\b/.test(question)) {
+        return "Bonjour ! Demandez-moi une spécialité, les ingrédients d’un plat ou une tradition culinaire d’une région.";
+      }
+      if (/quelles(?: sont)? les regions|liste des regions|toutes les regions/.test(question)) {
+        return `Les 12 régions présentées sont : ${regions.map((region) => region.name).join(", ")}.`;
+      }
+      if (/quelles specialites|quels plats|plats marocains|specialites marocaines/.test(question)) {
+        return `Voici quelques exemples : ${regions.slice(0, 6).map((region) => `${region.dish} (${region.name})`).join(", ")}. Choisissez une région pour en savoir plus.`;
+      }
+
+      const region = findQuestionRegion(question) || selectedRegion;
+      if (/the|menthe/.test(question) && (!findQuestionRegion(question) || region.id === "guelmim")) {
+        return "Le thé à la menthe est un rituel d’accueil et de partage dans de nombreuses régions du Maroc. Sa préparation et son service prennent le temps de la rencontre.";
+      }
+      if (/plat|manger|gouter|specialite|gastronom|cuisine|recette|ingredient|tradition|culinaire|repas/.test(question)) {
+        return `${region.dish} — ${region.name}. ${region.description} ${region.culture}`;
+      }
+      if (findQuestionRegion(question)) {
+        return `Dans la région ${region.name}, découvrez ${region.dish.toLowerCase()}. ${region.description}`;
+      }
+      return "Je peux vous renseigner sur les plats, les ingrédients et les traditions culinaires. Essayez par exemple : « Que goûter à Fès ? » ou « Quelle spécialité à Agadir ? »";
+    }
+
+    function addAssistantMessage(text, author) {
+      const message = document.createElement("div");
+      message.className = `chat-message chat-${author}`;
+      message.textContent = text;
+      assistantMessages.append(message);
+      assistantMessages.scrollTop = assistantMessages.scrollHeight;
+    }
+
+    function askQuestion(question) {
+      const text = question.trim();
+      if (!text) return;
+      addAssistantMessage(text, "user");
+      addAssistantMessage(answerQuestion(text), "assistant");
+      assistantInput.value = "";
+      assistantInput.focus();
+    }
+
+    assistantToggle.addEventListener("click", () => {
+      const isOpening = assistantPanel.hidden;
+      assistantPanel.hidden = !isOpening;
+      assistantToggle.setAttribute("aria-expanded", String(isOpening));
+      assistantToggle.setAttribute("aria-label", isOpening ? "Fermer l’assistant culinaire" : "Ouvrir l’assistant culinaire");
+      if (isOpening) assistantInput.focus();
+    });
+    assistantClose.addEventListener("click", () => {
+      assistantPanel.hidden = true;
+      assistantToggle.setAttribute("aria-expanded", "false");
+      assistantToggle.setAttribute("aria-label", "Ouvrir l’assistant culinaire");
+      assistantToggle.focus();
+    });
+    assistantForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      askQuestion(assistantInput.value);
+    });
+    document.querySelectorAll(".assistant-suggestions [data-question]").forEach((suggestion) => {
+      suggestion.addEventListener("click", () => askQuestion(suggestion.dataset.question));
+    });
+    assistantPanel.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") assistantClose.click();
+    });
+  </script>
+</body>
+</html>

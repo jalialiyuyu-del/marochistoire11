@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193e43">
+  <meta name="description" content="Découvrez le contenu, les objectifs et l’équipe du site Maroc, terre de rencontres.">
+  <title>À propos — Maroc, terre de rencontres</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #84795e;
+      --green-dark: #20201c;
+      --pink: #b69a66;
+      --cream: #121310;
+      --muted: #b2ad9e;
+      --display: "Cormorant Garamond", Georgia, serif;
+      --sans: "Manrope", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #352a31; background: var(--cream); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar { padding: 10px 20px; color: white; background: var(--green-dark); font-size: 11px; font-weight: 700; text-align: center; }
+    header { color: white; background: var(--green-dark); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 17px; font-weight: 800; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid #9edbd3; border-radius: 50%; color: #9edbd3; }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 12px; }
+    .nav-links a { padding: 9px 12px; border: 1px solid rgba(255,255,255,.4); border-radius: 24px; }
+    .nav-links a[aria-current="page"] { color: var(--green-dark); background: #9edbd3; }
+    .hero { padding: 56px 0; background: #e8f7f5; }
+    .hero-grid { display: grid; grid-template-columns: 1fr .9fr; gap: 46px; align-items: center; }
+    .eyebrow { color: var(--pink); font: 400 17px var(--display); letter-spacing: .08em; text-transform: uppercase; }
+    h1 { margin: 12px 0 16px; color: var(--green-dark); font: 400 clamp(46px, 7vw, 72px)/.98 var(--display); }
+    .hero p { max-width: 580px; margin: 0; color: #564953; font-size: 15px; font-weight: 700; line-height: 1.8; }
+    .hero-image { display: block; width: 100%; max-height: 270px; border: 3px solid var(--green-dark); border-radius: 18px; object-fit: cover; box-shadow: 6px 6px 0 #e7a5b8; }
+    .content { padding: 62px 0 80px; }
+    .section-heading { margin-bottom: 26px; }
+    h2 { margin: 8px 0 0; color: var(--green-dark); font: 400 clamp(34px, 5vw, 48px)/1 var(--display); }
+    .intro-copy { max-width: 760px; margin: 16px 0 0; color: var(--muted); font-size: 14px; line-height: 1.85; }
+    .content-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 30px; }
+    .content-card { padding: 23px; border: 2px solid var(--green-dark); border-radius: 16px; background: white; box-shadow: 4px 4px 0 #83cfc6; }
+    .content-card:nth-child(even) { box-shadow: 4px 4px 0 #e7a5b8; }
+    .card-number { color: var(--pink); font: 400 27px var(--display); }
+    .content-card h3 { margin: 8px 0; color: var(--green-dark); font: 400 27px var(--display); }
+    .content-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .team { padding: 56px 0; color: white; background: var(--green-dark); }
+    .team h2 { color: white; }
+    .team .eyebrow { color: #9edbd3; }
+    .team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+    .team-card { padding: 20px; border: 1px solid rgba(255,255,255,.24); border-radius: 14px; background: rgba(255,255,255,.07); }
+    .team-card h3 { margin: 0; color: #f0bfd0; font: 400 25px var(--display); }
+    .team-card p { margin: 6px 0 0; color: rgba(255,255,255,.82); font-size: 11px; }
+    .credits { margin: 22px 0 0; color: rgba(255,255,255,.76); font-size: 11px; line-height: 1.7; }
+    .credits a { color: #f0bfd0; text-decoration: underline; text-underline-offset: 3px; }
+    .cta { padding: 38px 0; background: #f3e9ed; }
+    .cta-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .cta p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .button { display: inline-flex; align-items: center; padding: 12px 17px; border: 2px solid var(--green-dark); border-radius: 30px; color: white; background: var(--green-dark); font-size: 12px; font-weight: 700; }
+    footer { padding: 22px 0; color: #ead9e0; background: #193e43; font-size: 10px; }
+    @media (max-width: 760px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+      .hero-image { max-height: 220px; }
+      .content-grid, .team-grid { grid-template-columns: 1fr; }
+      .content, .team { padding: 48px 0; }
+      .nav { align-items: flex-start; flex-direction: column; padding: 14px 0; }
+      .nav-links { flex-wrap: wrap; gap: 8px; }
+      .cta-row { align-items: flex-start; flex-direction: column; }
+    }
+
+    body { color: #eee9dd; background: #11120f; }
+    .topbar { padding: 13px 20px; border-bottom: 1px solid rgba(198,167,108,.2); color: #c6c0b1; background: #171814; font-size: 10px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+    header { color: #f3efe5; background: #171814; }
+    .nav { min-height: 78px; border-bottom: 1px solid rgba(224,211,182,.24); }
+    .brand { font-family: var(--sans); font-size: 15px; font-weight: 600; letter-spacing: .02em; }
+    .brand-mark { border-color: var(--pink); color: var(--pink); }
+    .nav-links { gap: 12px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    .nav-links a { border: 1px solid rgba(224,211,182,.24); border-radius: 2px; color: #d7d2c5; transition: border-color .2s, color .2s, background .2s; }
+    .nav-links a:hover { border-color: var(--pink); color: var(--pink); }
+    .nav-links a[aria-current="page"] { border-color: var(--pink); color: #171814; background: var(--pink); }
+    .hero { position: relative; overflow: hidden; padding: 80px 0; background: #171814; }
+    .hero::before { position: absolute; inset: 0; background: linear-gradient(90deg,rgba(16,17,14,.9),rgba(16,17,14,.55) 54%,rgba(16,17,14,.2)), radial-gradient(ellipse at 75% 50%,rgba(198,167,108,.12),transparent 55%); content: ""; }
+    .hero-grid { position: relative; z-index: 1; }
+    .eyebrow { color: var(--pink); font: 500 13px var(--sans); letter-spacing: .16em; }
+    h1 { color: #eee9dd; font: 500 clamp(48px, 7vw, 78px)/.95 var(--display); letter-spacing: -.02em; }
+    .hero p { color: #c2bdaf; font-size: 14px; font-weight: 400; }
+    .hero-image { max-height: 340px; border: 1px solid rgba(198,167,108,.58); border-radius: 2px; box-shadow: 0 24px 54px rgba(0,0,0,.45); transform: perspective(1000px) rotateY(-2deg); transition: transform .35s, box-shadow .35s; }
+    .hero-image:hover { transform: perspective(1000px) rotateY(0) translateY(-4px); box-shadow: 0 30px 64px rgba(0,0,0,.52); }
+    .content { background: #121310; }
+    h2 { color: #eee9dd; font: 500 clamp(36px, 5vw, 52px)/.98 var(--display); }
+    .intro-copy { color: var(--muted); }
+    .content-card { border: 1px solid rgba(198,167,108,.3); border-radius: 2px; background: linear-gradient(145deg,#22231e,#181915); box-shadow: 0 16px 34px rgba(0,0,0,.25); transition: transform .25s, border-color .25s, box-shadow .25s; }
+    .content-card:hover { transform: translateY(-5px); border-color: rgba(198,167,108,.7); box-shadow: 0 24px 42px rgba(0,0,0,.4); }
+    .content-card:nth-child(even) { box-shadow: 0 16px 34px rgba(0,0,0,.25); }
+    .content-card:nth-child(even):hover { box-shadow: 0 24px 42px rgba(0,0,0,.4); }
+    .card-number { color: var(--pink); font: 500 26px var(--display); }
+    .content-card h3 { color: #eee9dd; font: 500 28px var(--display); }
+    .content-card p { color: #b2ad9e; font-weight: 400; }
+    .team { border-block: 1px solid rgba(198,167,108,.25); background: linear-gradient(110deg,#22231e,#171814 76%); }
+    .team .eyebrow { color: var(--pink); }
+    .team-card { border: 1px solid rgba(198,167,108,.28); border-radius: 2px; background: rgba(255,255,255,.025); }
+    .team-card h3 { color: #d1b77d; font: 500 27px var(--display); }
+    .team-card p, .credits { color: #c2bdaf; }
+    .credits a { color: var(--pink); }
+    .cta { border-top: 1px solid rgba(198,167,108,.24); background: #181915; }
+    .cta p { color: var(--muted); }
+    .button { border: 1px solid var(--pink); border-radius: 2px; color: #171814; background: var(--pink); font-weight: 600; letter-spacing: .04em; transition: background .2s, transform .2s; }
+    .button:hover { background: #d2b87e; transform: translateY(-2px); }
+    footer { border-top: 1px solid rgba(198,167,108,.2); color: #aaa597; background: #10110e; }
+    @media (max-width: 760px) {
+      .hero { padding: 62px 0; }
+      .hero::before { background: linear-gradient(180deg,rgba(16,17,14,.87),rgba(16,17,14,.58)); }
+      .hero-image { transform: none; }
+      .nav-links a { padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Maroc, terre de rencontres · Histoire, art & patrimoine</div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span>Maroc, terre de rencontres</a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="gastronomie.html">Gastronomie</a>
+        <a href="football.html">Football</a>
+        <a href="a-propos.html" aria-current="page">À propos</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Notre projet</div>
+          <h1>Le Maroc, à découvrir et à partager.</h1>
+          <p>Réalisé dans le cadre du module de création de sites web, « Maroc, terre de rencontres » est un site de découverte consacré aux richesses culturelles du Maroc. Il réunit des repères historiques, des idées de visite, des traditions et des saveurs régionales dans un parcours accessible et interactif.</p>
+        </div>
+        <img class="hero-image" src="food-photos/museum-gallery.jpg" alt="Galerie de musée immersive servant de référence visuelle au projet">
+      </div>
+    </section>
+    <section class="content" aria-labelledby="content-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">Ce que vous trouverez ici</div>
+          <h2 id="content-title">Un aperçu du contenu.</h2>
+          <p class="intro-copy">Le site propose plusieurs façons d’explorer le pays : lire une frise historique, découvrir les médinas et les savoir-faire, parcourir une carte des douze régions et en apprendre davantage sur leurs cuisines.</p>
+        </div>
+        <div class="content-grid">
+          <article class="content-card">
+            <div class="card-number">01</div>
+            <h3>Histoire & patrimoine</h3>
+            <p>Des repères historiques et des présentations des médinas, de l’artisanat et des paysages pour mieux comprendre la diversité du patrimoine marocain.</p>
+          </article>
+          <article class="content-card">
+            <div class="card-number">02</div>
+            <h3>Régions & gastronomie</h3>
+            <p>Une carte interactive permet de parcourir les douze régions et de découvrir des spécialités culinaires et des traditions qui leur sont associées.</p>
+          </article>
+          <article class="content-card">
+            <div class="card-number">03</div>
+            <h3>Guide de découverte</h3>
+            <p>Des informations pratiques et un assistant local orientent les visiteurs vers les contenus du site et répondent à des questions sur les régions et leurs saveurs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="team" aria-labelledby="team-title">
+      <div class="wrap">
+        <div class="eyebrow">L’équipe</div>
+        <h2 id="team-title">À l’origine du projet.</h2>
+        <div class="team-grid">
+          <article class="team-card">
+            <h3>Salma Souiry</h3>
+            <p>Développeuse</p>
+          </article>
+        </div>
+        <p class="credits">Création du site : Yasmine Amsalli et Randy Konzi.</p>
+      </div>
+    </section>
+    <section class="cta">
+      <div class="wrap cta-row">
+        <div><div class="eyebrow">À vous de voyager</div><h2>Explorez le Maroc.</h2><p>Parcourez les régions, les histoires et les saveurs à votre rythme.</p></div>
+        <a class="button" href="index.html#regions">Découvrir les régions&nbsp; ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">Site de découverte indépendant — informations à vérifier avant votre voyage.</div></footer>
+</body>
+</html>
